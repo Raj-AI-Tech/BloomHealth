@@ -1,0 +1,246 @@
+{
+  "model_name": "RandomForestRegressor",
+  "model_version": "v1.0.0",
+  "trained_at": "2026-12-15T06:59:35.376324+00:00",
+  "split_strategy": "Chronological time-ordered holdout (no shuffling)",
+  "train_rows": 1530,
+  "test_rows": 225,
+  "holdout_days": 45,
+  "split_date": "2026-11-01",
+  "baseline_name": "Seasonal Naive (Same Weekday Prior Week)",
+  "baseline_metrics": {
+    "mae": 5.262,
+    "rmse": 7.129,
+    "mape_pct": 40.28
+  },
+  "selected_model_metrics": {
+    "mae": 3.749,
+    "rmse": 4.957,
+    "mape_pct": 28.39
+  },
+  "candidate_models": {
+    "GradientBoostingRegressor": {
+      "mae": 3.867,
+      "rmse": 5.148,
+      "mape_pct": 28.74
+    },
+    "RandomForestRegressor": {
+      "mae": 3.749,
+      "rmse": 4.957,
+      "mape_pct": 28.39
+    }
+  },
+  "beats_baseline": true,
+  "mae_improvement_vs_baseline_pct": 28.75,
+  "department_evaluation": [
+    {
+      "department_code": "EMERG",
+      "ml_mae": 4.788,
+      "baseline_mae": 6.867,
+      "ml_rmse": 6.351,
+      "beats_baseline": true
+    },
+    {
+      "department_code": "GEN_MED",
+      "ml_mae": 4.249,
+      "baseline_mae": 6.044,
+      "ml_rmse": 5.446,
+      "beats_baseline": true
+    },
+    {
+      "department_code": "ORTHO",
+      "ml_mae": 2.415,
+      "baseline_mae": 3.644,
+      "ml_rmse": 3.119,
+      "beats_baseline": true
+    },
+    {
+      "department_code": "PEDS",
+      "ml_mae": 3.377,
+      "baseline_mae": 4.489,
+      "ml_rmse": 3.997,
+      "beats_baseline": true
+    },
+    {
+      "department_code": "SURG",
+      "ml_mae": 3.917,
+      "baseline_mae": 5.267,
+      "ml_rmse": 5.212,
+      "beats_baseline": true
+    }
+  ],
+  "residual_quantiles": {
+    "EMERG": {
+      "q10": -6.492,
+      "q90": 7.218,
+      "std": 6.336
+    },
+    "GEN_MED": {
+      "q10": -6.8,
+      "q90": 5.441,
+      "std": 5.369
+    },
+    "ORTHO": {
+      "q10": -3.725,
+      "q90": 3.432,
+      "std": 3.114
+    },
+    "PEDS": {
+      "q10": -5.411,
+      "q90": 6.089,
+      "std": 3.997
+    },
+    "SURG": {
+      "q10": -4.296,
+      "q90": 9.752,
+      "std": 4.949
+    }
+  },
+  "holdout_comparison": [
+    {
+      "date": "2026-11-25",
+      "actual": 101.0,
+      "predicted": 84.1,
+      "baseline": 88.0
+    },
+    {
+      "date": "2026-11-26",
+      "actual": 101.0,
+      "predicted": 92.9,
+      "baseline": 85.0
+    },
+    {
+      "date": "2026-11-27",
+      "actual": 83.0,
+      "predicted": 90.1,
+      "baseline": 72.0
+    },
+    {
+      "date": "2026-11-28",
+      "actual": 71.0,
+      "predicted": 82.2,
+      "baseline": 91.0
+    },
+    {
+      "date": "2026-11-29",
+      "actual": 77.0,
+      "predicted": 74.9,
+      "baseline": 70.0
+    },
+    {
+      "date": "2026-11-30",
+      "actual": 82.0,
+      "predicted": 93.6,
+      "baseline": 82.0
+    },
+    {
+      "date": "2026-12-01",
+      "actual": 119.0,
+      "predicted": 88.3,
+      "baseline": 89.0
+    },
+    {
+      "date": "2026-12-02",
+      "actual": 109.0,
+      "predicted": 89.5,
+      "baseline": 101.0
+    },
+    {
+      "date": "2026-12-03",
+      "actual": 88.0,
+      "predicted": 89.8,
+      "baseline": 101.0
+    },
+    {
+      "date": "2026-12-04",
+      "actual": 102.0,
+      "predicted": 80.4,
+      "baseline": 83.0
+    },
+    {
+      "date": "2026-12-05",
+      "actual": 82.0,
+      "predicted": 78.0,
+      "baseline": 71.0
+    },
+    {
+      "date": "2026-12-06",
+      "actual": 98.0,
+      "predicted": 72.4,
+      "baseline": 77.0
+    },
+    {
+      "date": "2026-12-07",
+      "actual": 85.0,
+      "predicted": 92.9,
+      "baseline": 82.0
+    },
+    {
+      "date": "2026-12-08",
+      "actual": 82.0,
+      "predicted": 88.9,
+      "baseline": 119.0
+    },
+    {
+      "date": "2026-12-09",
+      "actual": 79.0,
+      "predicted": 87.5,
+      "baseline": 109.0
+    },
+    {
+      "date": "2026-12-10",
+      "actual": 93.0,
+      "predicted": 87.6,
+      "baseline": 88.0
+    },
+    {
+      "date": "2026-12-11",
+      "actual": 85.0,
+      "predicted": 82.2,
+      "baseline": 102.0
+    },
+    {
+      "date": "2026-12-12",
+      "actual": 81.0,
+      "predicted": 72.1,
+      "baseline": 82.0
+    },
+    {
+      "date": "2026-12-13",
+      "actual": 71.0,
+      "predicted": 70.5,
+      "baseline": 98.0
+    },
+    {
+      "date": "2026-12-14",
+      "actual": 99.0,
+      "predicted": 91.5,
+      "baseline": 85.0
+    },
+    {
+      "date": "2026-12-15",
+      "actual": 104.0,
+      "predicted": 90.9,
+      "baseline": 82.0
+    }
+  ],
+  "feature_importances": {
+    "dept_idx": 0.2175,
+    "day_of_week": 0.0217,
+    "is_weekend": 0.0096,
+    "month": 0.0048,
+    "dow_sin": 0.0219,
+    "dow_cos": 0.0041,
+    "doy_sin": 0.0184,
+    "doy_cos": 0.0327,
+    "lag_1": 0.0217,
+    "lag_2": 0.0139,
+    "lag_7": 0.0369,
+    "lag_14": 0.0428,
+    "rolling_mean_7": 0.267,
+    "rolling_mean_14": 0.219,
+    "rolling_std_7": 0.0211,
+    "trend_7_14": 0.0181,
+    "emergency_ratio_7": 0.0288
+  }
+}

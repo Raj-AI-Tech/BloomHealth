@@ -1,0 +1,6 @@
+code,name,description,warning_occupancy_pct,critical_occupancy_pct,min_staff_morning,min_staff_evening,min_staff_night,avg_discharge_rate
+GEN_MED,General Medicine,Inpatient internal medicine and acute medical observation wards (synthetic).,85.0,95.0,7,6,5,0.27
+EMERG,Emergency,"Acute emergency intake, observation bays, and rapid triage capacity (synthetic).",85.0,95.0,7,7,5,0.58
+SURG,Surgery,Scheduled surgical inpatient wards and post-operative recovery units (synthetic).,85.0,95.0,6,5,3,0.29
+PEDS,Pediatrics,Pediatric inpatient care and short-stay family observation (synthetic).,85.0,95.0,4,3,3,0.34
+ORTHO,Orthopedics,"Orthopedic inpatient care, joint recovery, and mobility unit (synthetic).",85.0,95.0,4,3,2,0.31

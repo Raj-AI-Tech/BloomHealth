@@ -1,0 +1,121 @@
+staff_code,full_name,department_code,role,qualification,preferred_shift,max_weekly_hours,assigned_hours_week,is_available,leave_status,cross_trained_departments,hourly_cost_index
+STF-001,Priya Kowalski,GEN_MED,Registered Nurse,RN-General,Morning,48,0,False,Approved Leave,EMERG,1.0
+STF-002,David Ibrahim,GEN_MED,Senior Charge Nurse,RN-General,Evening,40,40,True,Active,,1.25
+STF-003,Tomas Kim,GEN_MED,Registered Nurse,RN-General,Night,40,40,True,Active,,1.05
+STF-004,Rohan Okafor,GEN_MED,Registered Nurse,RN-General,Morning,40,40,True,Active,,1.0
+STF-005,Liam Mercer,GEN_MED,Medical Floor Tech,Tech-General,Evening,40,0,True,Active,,0.85
+STF-006,Victor Dahl,GEN_MED,Registered Nurse,RN-General,Night,40,40,True,Active,,1.0
+STF-007,Priya Lindqvist,GEN_MED,Senior Charge Nurse,RN-General,Morning,48,48,True,Active,,1.25
+STF-008,David Berg,GEN_MED,Registered Nurse,RN-General,Evening,40,40,True,Active,,1.05
+STF-009,Tomas Silva,GEN_MED,Registered Nurse,RN-General,Night,40,40,True,Active,EMERG,1.0
+STF-010,Rohan Haddad,GEN_MED,Medical Floor Tech,Tech-General,Morning,40,0,True,Active,,0.85
+STF-011,Liam Kowalski,GEN_MED,Registered Nurse,RN-General,Evening,40,40,True,Active,,1.0
+STF-012,Victor Ibrahim,GEN_MED,Senior Charge Nurse,RN-General,Night,40,40,True,Active,,1.25
+STF-013,Priya Kim,GEN_MED,Registered Nurse,RN-General,Morning,48,48,True,Active,EMERG,1.05
+STF-014,David Okafor,GEN_MED,Registered Nurse,RN-General,Evening,40,0,False,Approved Leave,,1.0
+STF-015,Tomas Mercer,GEN_MED,Medical Floor Tech,Tech-General,Night,40,0,True,Active,,0.85
+STF-016,Rohan Dahl,GEN_MED,Registered Nurse,RN-General,Morning,40,40,True,Active,,1.0
+STF-017,Liam Lindqvist,GEN_MED,Senior Charge Nurse,RN-General,Evening,40,40,True,Active,EMERG,1.25
+STF-018,Victor Berg,GEN_MED,Registered Nurse,RN-General,Night,40,32,True,Active,,1.05
+STF-019,Priya Silva,GEN_MED,Registered Nurse,RN-General,Morning,48,48,True,Active,,1.0
+STF-020,David Haddad,GEN_MED,Medical Floor Tech,Tech-General,Evening,40,0,True,Active,,0.85
+STF-021,Tomas Kowalski,GEN_MED,Registered Nurse,RN-General,Night,40,32,True,Active,EMERG,1.0
+STF-022,Rohan Ibrahim,GEN_MED,Senior Charge Nurse,RN-General,Morning,40,40,True,Active,,1.25
+STF-023,Liam Kim,GEN_MED,Registered Nurse,RN-General,Evening,40,40,True,Active,,1.05
+STF-024,Victor Okafor,GEN_MED,Registered Nurse,RN-General,Night,40,32,True,Active,,1.0
+STF-025,Priya Mercer,GEN_MED,Medical Floor Tech,Tech-General,Morning,48,0,True,Active,,0.85
+STF-026,David Dahl,GEN_MED,Registered Nurse,RN-General,Evening,40,40,True,Active,,1.0
+STF-027,Tomas Lindqvist,GEN_MED,Senior Charge Nurse,RN-General,Night,40,0,False,Approved Leave,,1.25
+STF-028,Rohan Berg,GEN_MED,Registered Nurse,RN-General,Morning,40,40,True,Active,,1.05
+STF-029,Liam Silva,GEN_MED,Registered Nurse,RN-General,Evening,40,40,True,Active,EMERG,1.0
+STF-030,Victor Haddad,GEN_MED,Medical Floor Tech,Tech-General,Night,40,0,True,Active,,0.85
+STF-031,Priya Kowalski,GEN_MED,Registered Nurse,RN-General,Morning,48,40,True,Active,,1.0
+STF-032,David Ibrahim,GEN_MED,Senior Charge Nurse,RN-General,Evening,40,40,True,Active,,1.25
+STF-033,Tomas Kim,GEN_MED,Registered Nurse,RN-General,Night,40,32,True,Active,EMERG,1.05
+STF-034,Rohan Okafor,GEN_MED,Registered Nurse,RN-General,Morning,40,40,True,Active,,1.0
+STF-035,Kieran Dahl,EMERG,Emergency Nurse,RN-Emergency,Morning,48,0,False,Approved Leave,GEN_MED,1.15
+STF-036,Owen Lindqvist,EMERG,Triage Charge Nurse,RN-Emergency,Evening,40,40,True,Active,,1.3
+STF-037,Jonas Berg,EMERG,Emergency Nurse,RN-Emergency,Night,40,40,True,Active,,1.1
+STF-038,Noah Silva,EMERG,Emergency Nurse,RN-Emergency,Morning,40,40,True,Active,,1.15
+STF-039,Elena Haddad,EMERG,Emergency Care Tech,Tech-Emergency,Evening,40,0,True,Active,,0.9
+STF-040,Nadia Kowalski,EMERG,Emergency Nurse,RN-Emergency,Night,40,40,True,Active,,1.15
+STF-041,Kieran Ibrahim,EMERG,Triage Charge Nurse,RN-Emergency,Morning,48,48,True,Active,,1.3
+STF-042,Owen Kim,EMERG,Emergency Nurse,RN-Emergency,Evening,40,40,True,Active,,1.1
+STF-043,Jonas Okafor,EMERG,Emergency Nurse,RN-Emergency,Night,40,40,True,Active,GEN_MED,1.15
+STF-044,Noah Mercer,EMERG,Emergency Care Tech,Tech-Emergency,Morning,40,0,True,Active,,0.9
+STF-045,Elena Dahl,EMERG,Emergency Nurse,RN-Emergency,Evening,40,40,True,Active,,1.15
+STF-046,Nadia Lindqvist,EMERG,Triage Charge Nurse,RN-Emergency,Night,40,40,True,Active,,1.3
+STF-047,Kieran Berg,EMERG,Emergency Nurse,RN-Emergency,Morning,48,48,True,Active,GEN_MED,1.1
+STF-048,Owen Silva,EMERG,Emergency Nurse,RN-Emergency,Evening,40,0,False,Approved Leave,,1.15
+STF-049,Jonas Haddad,EMERG,Emergency Care Tech,Tech-Emergency,Night,40,0,True,Active,,0.9
+STF-050,Noah Kowalski,EMERG,Emergency Nurse,RN-Emergency,Morning,40,40,True,Active,,1.15
+STF-051,Elena Ibrahim,EMERG,Triage Charge Nurse,RN-Emergency,Evening,40,40,True,Active,GEN_MED,1.3
+STF-052,Nadia Kim,EMERG,Emergency Nurse,RN-Emergency,Night,40,40,True,Active,,1.1
+STF-053,Kieran Okafor,EMERG,Emergency Nurse,RN-Emergency,Morning,48,48,True,Active,,1.15
+STF-054,Owen Mercer,EMERG,Emergency Care Tech,Tech-Emergency,Evening,40,0,True,Active,,0.9
+STF-055,Jonas Dahl,EMERG,Emergency Nurse,RN-Emergency,Night,40,40,True,Active,GEN_MED,1.15
+STF-056,Noah Lindqvist,EMERG,Triage Charge Nurse,RN-Emergency,Morning,40,40,True,Active,,1.3
+STF-057,Elena Berg,EMERG,Emergency Nurse,RN-Emergency,Evening,40,40,True,Active,,1.1
+STF-058,Nadia Silva,EMERG,Emergency Nurse,RN-Emergency,Night,40,40,True,Active,,1.15
+STF-059,Kieran Haddad,EMERG,Emergency Care Tech,Tech-Emergency,Morning,48,0,True,Active,,0.9
+STF-060,Owen Kowalski,EMERG,Emergency Nurse,RN-Emergency,Evening,40,40,True,Active,,1.15
+STF-061,Jonas Ibrahim,EMERG,Triage Charge Nurse,RN-Emergency,Night,40,0,False,Approved Leave,,1.3
+STF-062,Noah Kim,EMERG,Emergency Nurse,RN-Emergency,Morning,40,40,True,Active,,1.1
+STF-063,Elena Okafor,EMERG,Emergency Nurse,RN-Emergency,Evening,40,40,True,Active,GEN_MED,1.15
+STF-064,Nadia Mercer,EMERG,Emergency Care Tech,Tech-Emergency,Night,40,0,True,Active,,0.9
+STF-065,Priya Kowalski,SURG,Surgical Ward Nurse,RN-Surgical,Morning,48,0,False,Approved Leave,ORTHO,1.15
+STF-066,David Ibrahim,SURG,Perioperative Lead,RN-Surgical,Evening,40,40,True,Active,,1.35
+STF-067,Tomas Kim,SURG,Surgical Ward Nurse,RN-Surgical,Night,40,40,True,Active,,1.1
+STF-068,Rohan Okafor,SURG,Surgical Ward Nurse,RN-Surgical,Morning,40,40,True,Active,,1.15
+STF-069,Liam Mercer,SURG,Surgical Technologist,Tech-Surgical,Evening,40,0,True,Active,,1.0
+STF-070,Victor Dahl,SURG,Surgical Ward Nurse,RN-Surgical,Night,40,32,True,Active,,1.15
+STF-071,Priya Lindqvist,SURG,Perioperative Lead,RN-Surgical,Morning,48,48,True,Active,,1.35
+STF-072,David Berg,SURG,Surgical Ward Nurse,RN-Surgical,Evening,40,40,True,Active,,1.1
+STF-073,Tomas Silva,SURG,Surgical Ward Nurse,RN-Surgical,Night,40,32,True,Active,ORTHO,1.15
+STF-074,Rohan Haddad,SURG,Surgical Technologist,Tech-Surgical,Morning,40,0,True,Active,,1.0
+STF-075,Liam Kowalski,SURG,Surgical Ward Nurse,RN-Surgical,Evening,40,40,True,Active,,1.15
+STF-076,Victor Ibrahim,SURG,Perioperative Lead,RN-Surgical,Night,40,32,True,Active,,1.35
+STF-077,Priya Kim,SURG,Surgical Ward Nurse,RN-Surgical,Morning,48,48,True,Active,ORTHO,1.1
+STF-078,David Okafor,SURG,Surgical Ward Nurse,RN-Surgical,Evening,40,0,False,Approved Leave,,1.15
+STF-079,Tomas Mercer,SURG,Surgical Technologist,Tech-Surgical,Night,40,0,True,Active,,1.0
+STF-080,Rohan Dahl,SURG,Surgical Ward Nurse,RN-Surgical,Morning,40,40,True,Active,,1.15
+STF-081,Liam Lindqvist,SURG,Perioperative Lead,RN-Surgical,Evening,40,40,True,Active,,1.35
+STF-082,Victor Berg,SURG,Surgical Ward Nurse,RN-Surgical,Night,40,32,True,Active,,1.1
+STF-083,Priya Silva,SURG,Surgical Ward Nurse,RN-Surgical,Morning,48,48,True,Active,,1.15
+STF-084,David Haddad,SURG,Surgical Technologist,Tech-Surgical,Evening,40,0,True,Active,,1.0
+STF-085,Tomas Kowalski,SURG,Surgical Ward Nurse,RN-Surgical,Night,40,32,True,Active,ORTHO,1.15
+STF-086,Rohan Ibrahim,SURG,Perioperative Lead,RN-Surgical,Morning,40,40,True,Active,,1.35
+STF-087,Liam Kim,SURG,Surgical Ward Nurse,RN-Surgical,Evening,40,40,True,Active,,1.1
+STF-088,Victor Okafor,SURG,Surgical Ward Nurse,RN-Surgical,Night,40,32,True,Active,,1.15
+STF-089,Priya Kowalski,PEDS,Pediatric Nurse,RN-Pediatric,Morning,48,0,False,Approved Leave,GEN_MED,1.15
+STF-090,David Ibrahim,PEDS,Pediatric Charge Nurse,RN-Pediatric,Evening,40,40,True,Active,,1.3
+STF-091,Tomas Kim,PEDS,Pediatric Nurse,RN-Pediatric,Night,40,40,True,Active,,1.15
+STF-092,Rohan Okafor,PEDS,Pediatric Charge Nurse,RN-Pediatric,Morning,40,40,True,Active,,1.3
+STF-093,Liam Mercer,PEDS,Pediatric Nurse,RN-Pediatric,Evening,40,40,True,Active,GEN_MED,1.15
+STF-094,Victor Dahl,PEDS,Pediatric Charge Nurse,RN-Pediatric,Night,40,40,True,Active,,1.3
+STF-095,Priya Lindqvist,PEDS,Pediatric Nurse,RN-Pediatric,Morning,48,48,True,Active,,1.15
+STF-096,David Berg,PEDS,Pediatric Charge Nurse,RN-Pediatric,Evening,40,40,True,Active,,1.3
+STF-097,Tomas Silva,PEDS,Pediatric Nurse,RN-Pediatric,Night,40,40,True,Active,GEN_MED,1.15
+STF-098,Rohan Haddad,PEDS,Pediatric Charge Nurse,RN-Pediatric,Morning,40,40,True,Active,,1.3
+STF-099,Liam Kowalski,PEDS,Pediatric Nurse,RN-Pediatric,Evening,40,40,True,Active,,1.15
+STF-100,Victor Ibrahim,PEDS,Pediatric Charge Nurse,RN-Pediatric,Night,40,32,True,Active,,1.3
+STF-101,Priya Kim,PEDS,Pediatric Nurse,RN-Pediatric,Morning,48,48,True,Active,GEN_MED,1.15
+STF-102,David Okafor,PEDS,Pediatric Charge Nurse,RN-Pediatric,Evening,40,0,False,Approved Leave,,1.3
+STF-103,Tomas Mercer,PEDS,Pediatric Nurse,RN-Pediatric,Night,40,32,True,Active,,1.15
+STF-104,Rohan Dahl,PEDS,Pediatric Charge Nurse,RN-Pediatric,Morning,40,40,True,Active,,1.3
+STF-105,Priya Kowalski,ORTHO,Orthopedic Nurse,RN-Orthopedic,Morning,48,0,False,Approved Leave,SURG,1.1
+STF-106,David Ibrahim,ORTHO,Orthopedic Lead RN,RN-Orthopedic,Evening,40,40,True,Active,,1.25
+STF-107,Tomas Kim,ORTHO,Orthopedic Nurse,RN-Orthopedic,Night,40,40,True,Active,,1.1
+STF-108,Rohan Okafor,ORTHO,Orthopedic Technician,Tech-Orthopedic,Morning,40,0,True,Active,,0.95
+STF-109,Liam Mercer,ORTHO,Orthopedic Nurse,RN-Orthopedic,Evening,40,40,True,Active,SURG,1.1
+STF-110,Victor Dahl,ORTHO,Orthopedic Lead RN,RN-Orthopedic,Night,40,40,True,Active,,1.25
+STF-111,Priya Lindqvist,ORTHO,Orthopedic Nurse,RN-Orthopedic,Morning,48,48,True,Active,,1.1
+STF-112,David Berg,ORTHO,Orthopedic Technician,Tech-Orthopedic,Evening,40,0,True,Active,,0.95
+STF-113,Tomas Silva,ORTHO,Orthopedic Nurse,RN-Orthopedic,Night,40,40,True,Active,SURG,1.1
+STF-114,Rohan Haddad,ORTHO,Orthopedic Lead RN,RN-Orthopedic,Morning,40,40,True,Active,,1.25
+STF-115,Liam Kowalski,ORTHO,Orthopedic Nurse,RN-Orthopedic,Evening,40,40,True,Active,,1.1
+STF-116,Victor Ibrahim,ORTHO,Orthopedic Technician,Tech-Orthopedic,Night,40,0,True,Active,,0.95
+STF-117,Priya Kim,ORTHO,Orthopedic Nurse,RN-Orthopedic,Morning,48,48,True,Active,SURG,1.1
+STF-118,David Okafor,ORTHO,Orthopedic Lead RN,RN-Orthopedic,Evening,40,0,False,Approved Leave,,1.25
+STF-119,Tomas Mercer,ORTHO,Orthopedic Nurse,RN-Orthopedic,Night,40,40,True,Active,,1.1
+STF-120,Rohan Dahl,ORTHO,Orthopedic Technician,Tech-Orthopedic,Morning,40,0,True,Active,,0.95
