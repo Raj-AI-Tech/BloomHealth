@@ -1,7 +1,7 @@
 """Staffing models: staff roster, shifts, and shift assignments."""
 
 from datetime import date, datetime, timezone
-from typing import List, Optional
+from typing import TYPE_CHECKING, List, Optional
 
 from sqlalchemy import (
     Boolean,
@@ -17,6 +17,9 @@ from sqlalchemy import (
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.database.base import Base
+
+if TYPE_CHECKING:
+    from app.models.hospital import Department
 
 
 def utcnow() -> datetime:

@@ -1,7 +1,7 @@
 """Intelligence models: forecasts, alerts, recommendations, decisions, optimization, and simulations."""
 
 from datetime import date, datetime, timezone
-from typing import List, Optional
+from typing import TYPE_CHECKING, List, Optional
 
 from sqlalchemy import (
     Date,
@@ -16,6 +16,9 @@ from sqlalchemy import (
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.database.base import Base
+
+if TYPE_CHECKING:
+    from app.models.hospital import Department, User
 
 
 def utcnow() -> datetime:

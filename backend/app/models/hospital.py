@@ -1,7 +1,7 @@
 """Core hospital entities: users, departments, beds, admissions, and system settings."""
 
 from datetime import date, datetime, timezone
-from typing import List, Optional
+from typing import TYPE_CHECKING, List, Optional
 
 from sqlalchemy import (
     Boolean,
@@ -18,6 +18,15 @@ from sqlalchemy import (
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.database.base import Base
+
+if TYPE_CHECKING:
+    from app.models.intelligence import (
+        AdministrativeDecision,
+        Alert,
+        ForecastRecord,
+        Recommendation,
+    )
+    from app.models.staffing import Shift, Staff
 
 
 def utcnow() -> datetime:

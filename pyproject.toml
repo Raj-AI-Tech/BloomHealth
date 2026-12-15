@@ -1,0 +1,9 @@
+[tool.pyrefly]
+python-interpreter-path = "backend/.venv/Scripts/python.exe"
+search-path = [".", "backend"]
+
+[tool.pyright]
+venvPath = "backend"
+venv = ".venv"
+extraPaths = [".", "backend"]
+pythonVersion = "3.12"
