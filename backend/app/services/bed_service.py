@@ -98,11 +98,13 @@ def update_bed_status(
         bed.notes = notes
     elif new_status == "Available":
         bed.notes = None
-        bed.expected_turnover_hours = 0.0
-    elif new_status == "Cleaning":
+
+    if new_status == "Cleaning":
         bed.expected_turnover_hours = 1.5
     elif new_status == "Maintenance":
         bed.expected_turnover_hours = 12.0
+    else:
+        bed.expected_turnover_hours = 0.0
     bed.last_updated = datetime.now(timezone.utc)
     db.commit()
     db.refresh(bed)

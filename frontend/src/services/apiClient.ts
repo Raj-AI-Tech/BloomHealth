@@ -1,4 +1,4 @@
-import axios from 'axios';
+import axios, { AxiosError } from 'axios';
 import type {
   AdmissionForecastResponse,
   AdmissionHistoryResponse,
@@ -8,14 +8,25 @@ import type {
   BedListResponse,
   DashboardResponse,
   Department,
+  DepartmentThresholdPayload,
   InventoryResponse,
   OptimizationRun,
   RecommendationItem,
+  ReportsSummaryResponse,
   ShiftSlot,
   SimulationResult,
   StaffAvailabilityResponse,
   StaffMember,
 } from '../types/api';
+
+export function getApiErrorMessage(err: unknown, fallback: string): string {
+  if (err instanceof AxiosError) {
+    const detail = (err.response?.data as { detail?: string } | undefined)?.detail;
+    if (typeof detail === 'string' && detail.trim()) return detail;
+  }
+  if (err instanceof Error && err.message) return err.message;
+  return fallback;
+}
 
 const TOKEN_KEY = 'bloomhealth_demo_token';
 const USER_KEY = 'bloomhealth_demo_user';
@@ -70,13 +81,7 @@ export async function fetchDepartments(): Promise<{ departments: Department[] }>
 
 export async function updateDepartmentThresholds(
   departmentId: number,
-  payload: {
-    warning_occupancy_pct: number;
-    critical_occupancy_pct: number;
-    min_staff_morning: number;
-    min_staff_evening: number;
-    min_staff_night: number;
-  }
+  payload: DepartmentThresholdPayload
 ) {
   const { data } = await api.patch(`/departments/${departmentId}/thresholds`, payload);
   return data;
@@ -243,8 +248,8 @@ export async function fetchSimulationHistory(): Promise<{
   return data;
 }
 
-export async function fetchReportsSummary(days = 30) {
-  const { data } = await api.get('/reports/summary', { params: { days } });
+export async function fetchReportsSummary(days = 30): Promise<ReportsSummaryResponse> {
+  const { data } = await api.get<ReportsSummaryResponse>('/reports/summary', { params: { days } });
   return data;
 }
 

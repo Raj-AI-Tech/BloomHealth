@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from collections import defaultdict
 from datetime import date, timedelta
-from typing import Any, Dict, List, Optional, Set, Tuple
+from typing import Any, Dict, List, Set, Tuple
 
 from ortools.sat.python import cp_model
 
@@ -122,9 +122,9 @@ def optimize_staff_allocation(
                 sh_date = date.fromisoformat(sh_date)
             shifts_by_date[sh_date].append(int(sh["id"]))
 
-        for d, sh_ids in shifts_by_date.items():
+        for _d, sh_ids in shifts_by_date.items():
             if len(sh_ids) > 1:
-                model.Add(sum(x[(s_id, sh_id)] for sh_id in sh_ids) <= 1)
+                model.Add(cp_model.LinearExpr.Sum([x[(s_id, sh_id)] for sh_id in sh_ids]) <= 1)
 
         # Hard constraint 4: Rest rule — Night on day D blocks Morning on day D+1
         sorted_dates = sorted(shifts_by_date.keys())
@@ -144,8 +144,10 @@ def optimize_staff_allocation(
             ]
             if night_ids and morning_next_ids:
                 model.Add(
-                    sum(x[(s_id, nid)] for nid in night_ids)
-                    + sum(x[(s_id, mid)] for mid in morning_next_ids)
+                    cp_model.LinearExpr.Sum(
+                        [x[(s_id, nid)] for nid in night_ids]
+                        + [x[(s_id, mid)] for mid in morning_next_ids]
+                    )
                     <= 1
                 )
 
@@ -161,10 +163,16 @@ def optimize_staff_allocation(
                 by_week[(iso.year, iso.week)].append(sh)
 
             max_hrs = int(s.get("max_weekly_hours", 40))
-            for _, week_shifts in by_week.items():
+            prior_by_week = s.get("prior_week_hours", {})
+            for wk_key, week_shifts in by_week.items():
+                wk_str = f"{wk_key[0]}-W{wk_key[1]:02d}"
+                prior_hrs = int(prior_by_week.get(wk_str, 0))
+                remaining_hrs = max(0, max_hrs - prior_hrs)
+                week_vars = [x[(s_id, int(sh["id"]))] for sh in week_shifts]
+                week_hours = [int(sh["duration_hours"]) for sh in week_shifts]
                 model.Add(
-                    sum(int(sh["duration_hours"]) * x[(s_id, int(sh["id"]))] for sh in week_shifts)
-                    <= max_hrs
+                    cp_model.LinearExpr.WeightedSum(week_vars, week_hours)
+                    <= remaining_hrs
                 )
 
     # Shift coverage constraints & slack variables
@@ -177,9 +185,10 @@ def optimize_staff_allocation(
             u_var = model.NewIntVar(0, req, f"unfilled_{sh_id}")
             unfilled_vars[sh_id] = u_var
             if assigned_vars:
-                model.Add(sum(assigned_vars) + u_var >= req)
+                assigned_sum = cp_model.LinearExpr.Sum(assigned_vars)
+                model.Add(assigned_sum + u_var >= req)
                 # Avoid over-staffing beyond requirement unless needed (keep exact req)
-                model.Add(sum(assigned_vars) <= req)
+                model.Add(assigned_sum <= req)
             else:
                 model.Add(u_var == req)
         else:
@@ -189,29 +198,33 @@ def optimize_staff_allocation(
                     staff_records, shift_slots, existing_count_by_shift, unfilled_before,
                     reason=f"Shift {sh['department_code']} {sh['shift_type']} on {sh['shift_date']} requires {req} staff with qualification '{sh['required_qualification']}', but 0 eligible staff are available."
                 )
-            model.Add(sum(assigned_vars) >= req)
-            model.Add(sum(assigned_vars) <= req)
+            assigned_sum = cp_model.LinearExpr.Sum(assigned_vars)
+            model.Add(assigned_sum >= req)
+            model.Add(assigned_sum <= req)
 
     # Build objective function
-    objective_terms = []
-    for sh_id, u_var in unfilled_vars.items():
-        objective_terms.append(10000 * u_var)
+    obj_vars: List[cp_model.IntVar] = []
+    obj_coeffs: List[int] = []
+    for _sh_id, u_var in unfilled_vars.items():
+        obj_vars.append(u_var)
+        obj_coeffs.append(10000)
 
     for (s_id, sh_id), var in x.items():
         s = staff_by_id[s_id]
         sh = shift_by_id[sh_id]
         is_existing = (s_id, sh_id) in existing_pairs
-        # Prefer keeping existing assignments (penalty if NOT keeping -> or reward keeping via negative cost)
+        obj_vars.append(var)
+        # Prefer keeping existing assignments (reward keeping via negative cost)
         if is_existing:
-            objective_terms.append(-40 * var)
+            obj_coeffs.append(-40)
         else:
             # Small cost for creating a new assignment / reassignment
             cross_dept_penalty = 20 if str(s["department_code"]) != str(sh["department_code"]) else 0
             pref_penalty = 10 if str(s.get("preferred_shift")) != str(sh["shift_type"]) else 0
-            cost_penalty = int(round(float(s.get("hourly_cost_index", 1.0)) * 5))
-            objective_terms.append((12 + cross_dept_penalty + pref_penalty + cost_penalty) * var)
+            cost_penalty = (round(float(s.get("hourly_cost_index", 1.0)) * 5))
+            obj_coeffs.append(12 + cross_dept_penalty + pref_penalty + cost_penalty)
 
-    model.Minimize(sum(objective_terms))
+    model.Minimize(cp_model.LinearExpr.WeightedSum(obj_vars, obj_coeffs))
 
     solver = cp_model.CpSolver()
     solver.parameters.max_time_in_seconds = max_solve_seconds

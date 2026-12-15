@@ -7,11 +7,12 @@ from collections import defaultdict
 from datetime import datetime, timezone
 from typing import Any, Dict, List
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.models import InventoryItem, InventoryUsage, SimulationRun
 from app.services.bed_service import get_bed_forecasts
+from app.services.inventory_service import _get_admission_demand_multiplier
 from app.services.optimization_service import _load_optimization_inputs
 from intelligence.optimization.resource_optimizer import optimize_staff_allocation
 from intelligence.simulation.crisis_simulator import run_crisis_simulation
@@ -81,6 +82,7 @@ def execute_crisis_simulation(db: Session, params: Dict[str, Any]) -> Dict[str, 
     baseline_state = {
         "departments": dept_snapshot,
         "inventory": inv_snapshot,
+        "baseline_demand_multiplier": _get_admission_demand_multiplier(db),
         "staff": opt_inputs["staff_records"],
         "shifts": opt_inputs["shift_slots"],
         "assignments": opt_inputs["existing_assignments"],
@@ -90,8 +92,8 @@ def execute_crisis_simulation(db: Session, params: Dict[str, Any]) -> Dict[str, 
     sim_result = run_crisis_simulation(baseline_state, params)
 
     # Log simulation run cleanly in simulation_runs audit table
-    existing_cnt = len(db.scalars(select(SimulationRun.id)).all())
-    run_code = f"SIM-{existing_cnt + 101}"
+    max_sim_id = db.scalar(select(func.max(SimulationRun.id))) or 0
+    run_code = f"SIM-{max_sim_id + 101}"
     scenario_name = str(params.get("scenario_name") or "Crisis Scenario")
 
     sim_log = SimulationRun(

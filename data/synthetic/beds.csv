@@ -1,201 +1,201 @@
 bed_code,department_code,ward,bed_category,status,notes,expected_turnover_hours,last_updated
-GEN-001,GEN_MED,Ward 3A,General Ward,Occupied,,0.0,2026-12-15 08:11:42.836146+00:00
-GEN-002,GEN_MED,Ward 3B,Telemetry,Occupied,,0.0,2026-12-15 09:49:42.836146+00:00
-GEN-003,GEN_MED,Ward 3C,General Ward,Occupied,,0.0,2026-12-15 05:51:42.836146+00:00
-GEN-004,GEN_MED,Ward 3A,Telemetry,Occupied,,0.0,2026-12-15 07:03:42.836146+00:00
-GEN-005,GEN_MED,Ward 3B,General Ward,Occupied,,0.0,2026-12-15 06:38:42.836146+00:00
-GEN-006,GEN_MED,Ward 3C,Telemetry,Occupied,,0.0,2026-12-15 10:12:42.836146+00:00
-GEN-007,GEN_MED,Ward 3A,General Ward,Occupied,,0.0,2026-12-15 08:56:42.836146+00:00
-GEN-008,GEN_MED,Ward 3B,Telemetry,Cleaning,EVS turnover scheduled,1.7,2026-12-15 08:12:42.836146+00:00
-GEN-009,GEN_MED,Ward 3C,General Ward,Available,,0.0,2026-12-15 06:01:42.836146+00:00
-GEN-010,GEN_MED,Ward 3A,Telemetry,Occupied,,0.0,2026-12-15 05:48:42.836146+00:00
-GEN-011,GEN_MED,Ward 3B,General Ward,Occupied,,0.0,2026-12-15 08:29:42.836146+00:00
-GEN-012,GEN_MED,Ward 3C,Telemetry,Occupied,,0.0,2026-12-15 05:28:42.836146+00:00
-GEN-013,GEN_MED,Ward 3A,General Ward,Reserved,Reserved for incoming transfer,0.0,2026-12-15 09:04:42.836146+00:00
-GEN-014,GEN_MED,Ward 3B,Telemetry,Occupied,,0.0,2026-12-15 09:21:42.836146+00:00
-GEN-015,GEN_MED,Ward 3C,General Ward,Occupied,,0.0,2026-12-15 06:44:42.836146+00:00
-GEN-016,GEN_MED,Ward 3A,Telemetry,Occupied,,0.0,2026-12-15 07:00:42.836146+00:00
-GEN-017,GEN_MED,Ward 3B,General Ward,Maintenance,Preventive equipment check,9.6,2026-12-15 09:57:42.836146+00:00
-GEN-018,GEN_MED,Ward 3C,Telemetry,Occupied,,0.0,2026-12-15 06:01:42.836146+00:00
-GEN-019,GEN_MED,Ward 3A,General Ward,Cleaning,EVS turnover scheduled,1.7,2026-12-15 10:44:42.836146+00:00
-GEN-020,GEN_MED,Ward 3B,Telemetry,Occupied,,0.0,2026-12-15 06:09:42.836146+00:00
-GEN-021,GEN_MED,Ward 3C,General Ward,Cleaning,EVS turnover scheduled,1.6,2026-12-15 06:50:42.836146+00:00
-GEN-022,GEN_MED,Ward 3A,Telemetry,Maintenance,Preventive equipment check,20.1,2026-12-15 07:29:42.836146+00:00
-GEN-023,GEN_MED,Ward 3B,General Ward,Occupied,,0.0,2026-12-15 08:04:42.836146+00:00
-GEN-024,GEN_MED,Ward 3C,Telemetry,Occupied,,0.0,2026-12-15 07:47:42.836146+00:00
-GEN-025,GEN_MED,Ward 3A,General Ward,Occupied,,0.0,2026-12-15 07:25:42.836146+00:00
-GEN-026,GEN_MED,Ward 3B,Telemetry,Occupied,,0.0,2026-12-15 10:33:42.836146+00:00
-GEN-027,GEN_MED,Ward 3C,General Ward,Maintenance,Preventive equipment check,8.1,2026-12-15 09:57:42.836146+00:00
-GEN-028,GEN_MED,Ward 3A,Telemetry,Occupied,,0.0,2026-12-15 08:10:42.836146+00:00
-GEN-029,GEN_MED,Ward 3B,General Ward,Occupied,,0.0,2026-12-15 06:49:42.836146+00:00
-GEN-030,GEN_MED,Ward 3C,Telemetry,Occupied,,0.0,2026-12-15 06:54:42.836146+00:00
-GEN-031,GEN_MED,Ward 3A,General Ward,Occupied,,0.0,2026-12-15 07:59:42.836146+00:00
-GEN-032,GEN_MED,Ward 3B,Telemetry,Occupied,,0.0,2026-12-15 05:43:42.836146+00:00
-GEN-033,GEN_MED,Ward 3C,General Ward,Occupied,,0.0,2026-12-15 07:26:42.836146+00:00
-GEN-034,GEN_MED,Ward 3A,Telemetry,Occupied,,0.0,2026-12-15 10:18:42.836146+00:00
-GEN-035,GEN_MED,Ward 3B,General Ward,Occupied,,0.0,2026-12-15 06:15:42.836146+00:00
-GEN-036,GEN_MED,Ward 3C,Telemetry,Occupied,,0.0,2026-12-15 07:23:42.836146+00:00
-GEN-037,GEN_MED,Ward 3A,General Ward,Occupied,,0.0,2026-12-15 07:01:42.836146+00:00
-GEN-038,GEN_MED,Ward 3B,Telemetry,Occupied,,0.0,2026-12-15 07:26:42.836146+00:00
-GEN-039,GEN_MED,Ward 3C,General Ward,Occupied,,0.0,2026-12-15 07:30:42.836146+00:00
-GEN-040,GEN_MED,Ward 3A,Telemetry,Occupied,,0.0,2026-12-15 10:14:42.836146+00:00
-GEN-041,GEN_MED,Ward 3B,General Ward,Cleaning,EVS turnover scheduled,1.0,2026-12-15 07:28:42.836146+00:00
-GEN-042,GEN_MED,Ward 3C,Telemetry,Occupied,,0.0,2026-12-15 07:12:42.836146+00:00
-GEN-043,GEN_MED,Ward 3A,General Ward,Occupied,,0.0,2026-12-15 10:36:42.836146+00:00
-GEN-044,GEN_MED,Ward 3B,Telemetry,Occupied,,0.0,2026-12-15 08:43:42.836146+00:00
-GEN-045,GEN_MED,Ward 3C,General Ward,Occupied,,0.0,2026-12-15 08:11:42.836146+00:00
-GEN-046,GEN_MED,Ward 3A,Telemetry,Occupied,,0.0,2026-12-15 04:58:42.836146+00:00
-GEN-047,GEN_MED,Ward 3B,General Ward,Occupied,,0.0,2026-12-15 09:30:42.836146+00:00
-GEN-048,GEN_MED,Ward 3C,Telemetry,Occupied,,0.0,2026-12-15 09:08:42.836146+00:00
-GEN-049,GEN_MED,Ward 3A,General Ward,Occupied,,0.0,2026-12-15 08:21:42.836146+00:00
-GEN-050,GEN_MED,Ward 3B,Telemetry,Occupied,,0.0,2026-12-15 04:54:42.836146+00:00
-GEN-051,GEN_MED,Ward 3C,General Ward,Occupied,,0.0,2026-12-15 05:44:42.836146+00:00
-GEN-052,GEN_MED,Ward 3A,Telemetry,Occupied,,0.0,2026-12-15 10:34:42.836146+00:00
-GEN-053,GEN_MED,Ward 3B,General Ward,Occupied,,0.0,2026-12-15 09:23:42.836146+00:00
-GEN-054,GEN_MED,Ward 3C,Telemetry,Occupied,,0.0,2026-12-15 05:55:42.836146+00:00
-GEN-055,GEN_MED,Ward 3A,General Ward,Occupied,,0.0,2026-12-15 10:26:42.836146+00:00
-GEN-056,GEN_MED,Ward 3B,Telemetry,Occupied,,0.0,2026-12-15 05:43:42.836146+00:00
-GEN-057,GEN_MED,Ward 3C,General Ward,Occupied,,0.0,2026-12-15 09:07:42.836146+00:00
-GEN-058,GEN_MED,Ward 3A,Telemetry,Reserved,Reserved for incoming transfer,0.0,2026-12-15 05:21:42.836146+00:00
-GEN-059,GEN_MED,Ward 3B,General Ward,Occupied,,0.0,2026-12-15 09:02:42.836146+00:00
-GEN-060,GEN_MED,Ward 3C,Telemetry,Occupied,,0.0,2026-12-15 08:12:42.836146+00:00
-GEN-061,GEN_MED,Ward 3A,General Ward,Occupied,,0.0,2026-12-15 06:52:42.836146+00:00
-GEN-062,GEN_MED,Ward 3B,Telemetry,Occupied,,0.0,2026-12-15 10:02:42.836146+00:00
-GEN-063,GEN_MED,Ward 3C,General Ward,Occupied,,0.0,2026-12-15 07:29:42.836146+00:00
-GEN-064,GEN_MED,Ward 3A,Telemetry,Occupied,,0.0,2026-12-15 07:47:42.836146+00:00
-EME-001,EMERG,ED Bay A,Emergency Bay,Occupied,,0.0,2026-12-15 06:38:42.836146+00:00
-EME-002,EMERG,ED Observation,High-Dependency,Occupied,,0.0,2026-12-15 08:04:42.836146+00:00
-EME-003,EMERG,Trauma Stabilization,Emergency Bay,Occupied,,0.0,2026-12-15 09:12:42.836146+00:00
-EME-004,EMERG,ED Bay A,High-Dependency,Occupied,,0.0,2026-12-15 06:15:42.836146+00:00
-EME-005,EMERG,ED Observation,Emergency Bay,Occupied,,0.0,2026-12-15 05:02:42.836146+00:00
-EME-006,EMERG,Trauma Stabilization,High-Dependency,Cleaning,EVS turnover scheduled,1.7,2026-12-15 09:14:42.836146+00:00
-EME-007,EMERG,ED Bay A,Emergency Bay,Occupied,,0.0,2026-12-15 06:32:42.836146+00:00
-EME-008,EMERG,ED Observation,High-Dependency,Occupied,,0.0,2026-12-15 06:06:42.836146+00:00
-EME-009,EMERG,Trauma Stabilization,Emergency Bay,Maintenance,Preventive equipment check,10.9,2026-12-15 08:07:42.836146+00:00
-EME-010,EMERG,ED Bay A,High-Dependency,Occupied,,0.0,2026-12-15 10:18:42.836146+00:00
-EME-011,EMERG,ED Observation,Emergency Bay,Reserved,Reserved for incoming transfer,0.0,2026-12-15 10:12:42.836146+00:00
-EME-012,EMERG,Trauma Stabilization,High-Dependency,Occupied,,0.0,2026-12-15 08:08:42.836146+00:00
-EME-013,EMERG,ED Bay A,Emergency Bay,Occupied,,0.0,2026-12-15 05:26:42.836146+00:00
-EME-014,EMERG,ED Observation,High-Dependency,Occupied,,0.0,2026-12-15 10:01:42.836146+00:00
-EME-015,EMERG,Trauma Stabilization,Emergency Bay,Occupied,,0.0,2026-12-15 08:05:42.836146+00:00
-EME-016,EMERG,ED Bay A,High-Dependency,Occupied,,0.0,2026-12-15 06:37:42.836146+00:00
-EME-017,EMERG,ED Observation,Emergency Bay,Cleaning,EVS turnover scheduled,1.0,2026-12-15 09:35:42.836146+00:00
-EME-018,EMERG,Trauma Stabilization,High-Dependency,Occupied,,0.0,2026-12-15 05:59:42.836146+00:00
-EME-019,EMERG,ED Bay A,Emergency Bay,Occupied,,0.0,2026-12-15 07:21:42.836146+00:00
-EME-020,EMERG,ED Observation,High-Dependency,Occupied,,0.0,2026-12-15 07:32:42.836146+00:00
-EME-021,EMERG,Trauma Stabilization,Emergency Bay,Occupied,,0.0,2026-12-15 09:44:42.836146+00:00
-EME-022,EMERG,ED Bay A,High-Dependency,Occupied,,0.0,2026-12-15 08:02:42.836146+00:00
-EME-023,EMERG,ED Observation,Emergency Bay,Occupied,,0.0,2026-12-15 05:42:42.836146+00:00
-EME-024,EMERG,Trauma Stabilization,High-Dependency,Occupied,,0.0,2026-12-15 10:40:42.836146+00:00
-EME-025,EMERG,ED Bay A,Emergency Bay,Occupied,,0.0,2026-12-15 06:17:42.836146+00:00
-EME-026,EMERG,ED Observation,High-Dependency,Occupied,,0.0,2026-12-15 07:52:42.836146+00:00
-EME-027,EMERG,Trauma Stabilization,Emergency Bay,Occupied,,0.0,2026-12-15 06:31:42.836146+00:00
-EME-028,EMERG,ED Bay A,High-Dependency,Occupied,,0.0,2026-12-15 06:51:42.836146+00:00
-EME-029,EMERG,ED Observation,Emergency Bay,Occupied,,0.0,2026-12-15 08:13:42.836146+00:00
-EME-030,EMERG,Trauma Stabilization,High-Dependency,Occupied,,0.0,2026-12-15 08:57:42.836146+00:00
-EME-031,EMERG,ED Bay A,Emergency Bay,Occupied,,0.0,2026-12-15 07:04:42.836146+00:00
-EME-032,EMERG,ED Observation,High-Dependency,Occupied,,0.0,2026-12-15 09:57:42.836146+00:00
-EME-033,EMERG,Trauma Stabilization,Emergency Bay,Occupied,,0.0,2026-12-15 07:19:42.836146+00:00
-EME-034,EMERG,ED Bay A,High-Dependency,Available,,0.0,2026-12-15 10:13:42.836146+00:00
-EME-035,EMERG,ED Observation,Emergency Bay,Occupied,,0.0,2026-12-15 06:56:42.836146+00:00
-EME-036,EMERG,Trauma Stabilization,High-Dependency,Occupied,,0.0,2026-12-15 07:03:42.836146+00:00
-SUR-001,SURG,Surgical 4A,Surgical Ward,Reserved,Reserved for incoming transfer,0.0,2026-12-15 09:07:42.836146+00:00
-SUR-002,SURG,Post-Op Recovery,High-Dependency,Occupied,,0.0,2026-12-15 09:20:42.836146+00:00
-SUR-003,SURG,Step-Down 4B,Surgical Ward,Occupied,,0.0,2026-12-15 06:52:42.836146+00:00
-SUR-004,SURG,Surgical 4A,High-Dependency,Occupied,,0.0,2026-12-15 06:27:42.836146+00:00
-SUR-005,SURG,Post-Op Recovery,Surgical Ward,Cleaning,EVS turnover scheduled,1.7,2026-12-15 06:28:42.836146+00:00
-SUR-006,SURG,Step-Down 4B,High-Dependency,Occupied,,0.0,2026-12-15 08:53:42.836146+00:00
-SUR-007,SURG,Surgical 4A,Surgical Ward,Occupied,,0.0,2026-12-15 10:08:42.836146+00:00
-SUR-008,SURG,Post-Op Recovery,High-Dependency,Available,,0.0,2026-12-15 07:08:42.836146+00:00
-SUR-009,SURG,Step-Down 4B,Surgical Ward,Occupied,,0.0,2026-12-15 05:21:42.836146+00:00
-SUR-010,SURG,Surgical 4A,High-Dependency,Available,,0.0,2026-12-15 05:00:42.836146+00:00
-SUR-011,SURG,Post-Op Recovery,Surgical Ward,Cleaning,EVS turnover scheduled,0.6,2026-12-15 09:25:42.836146+00:00
-SUR-012,SURG,Step-Down 4B,High-Dependency,Occupied,,0.0,2026-12-15 09:56:42.836146+00:00
-SUR-013,SURG,Surgical 4A,Surgical Ward,Cleaning,EVS turnover scheduled,1.1,2026-12-15 07:30:42.836146+00:00
-SUR-014,SURG,Post-Op Recovery,High-Dependency,Occupied,,0.0,2026-12-15 08:56:42.836146+00:00
-SUR-015,SURG,Step-Down 4B,Surgical Ward,Occupied,,0.0,2026-12-15 05:52:42.836146+00:00
-SUR-016,SURG,Surgical 4A,High-Dependency,Available,,0.0,2026-12-15 08:03:42.836146+00:00
-SUR-017,SURG,Post-Op Recovery,Surgical Ward,Occupied,,0.0,2026-12-15 06:00:42.836146+00:00
-SUR-018,SURG,Step-Down 4B,High-Dependency,Occupied,,0.0,2026-12-15 05:05:42.836146+00:00
-SUR-019,SURG,Surgical 4A,Surgical Ward,Occupied,,0.0,2026-12-15 08:54:42.836146+00:00
-SUR-020,SURG,Post-Op Recovery,High-Dependency,Maintenance,Preventive equipment check,23.2,2026-12-15 07:01:42.836146+00:00
-SUR-021,SURG,Step-Down 4B,Surgical Ward,Available,,0.0,2026-12-15 09:03:42.836146+00:00
-SUR-022,SURG,Surgical 4A,High-Dependency,Occupied,,0.0,2026-12-15 07:06:42.836146+00:00
-SUR-023,SURG,Post-Op Recovery,Surgical Ward,Occupied,,0.0,2026-12-15 07:44:42.836146+00:00
-SUR-024,SURG,Step-Down 4B,High-Dependency,Maintenance,Preventive equipment check,10.6,2026-12-15 04:55:42.836146+00:00
-SUR-025,SURG,Surgical 4A,Surgical Ward,Occupied,,0.0,2026-12-15 05:14:42.836146+00:00
-SUR-026,SURG,Post-Op Recovery,High-Dependency,Occupied,,0.0,2026-12-15 09:42:42.836146+00:00
-SUR-027,SURG,Step-Down 4B,Surgical Ward,Occupied,,0.0,2026-12-15 09:48:42.836146+00:00
-SUR-028,SURG,Surgical 4A,High-Dependency,Occupied,,0.0,2026-12-15 07:37:42.836146+00:00
-SUR-029,SURG,Post-Op Recovery,Surgical Ward,Occupied,,0.0,2026-12-15 10:31:42.836146+00:00
-SUR-030,SURG,Step-Down 4B,High-Dependency,Occupied,,0.0,2026-12-15 09:00:42.836146+00:00
-SUR-031,SURG,Surgical 4A,Surgical Ward,Occupied,,0.0,2026-12-15 08:12:42.836146+00:00
-SUR-032,SURG,Post-Op Recovery,High-Dependency,Occupied,,0.0,2026-12-15 05:02:42.836146+00:00
-SUR-033,SURG,Step-Down 4B,Surgical Ward,Occupied,,0.0,2026-12-15 04:54:42.836146+00:00
-SUR-034,SURG,Surgical 4A,High-Dependency,Occupied,,0.0,2026-12-15 09:53:42.836146+00:00
-SUR-035,SURG,Post-Op Recovery,Surgical Ward,Occupied,,0.0,2026-12-15 05:30:42.836146+00:00
-SUR-036,SURG,Step-Down 4B,High-Dependency,Occupied,,0.0,2026-12-15 10:14:42.836146+00:00
-SUR-037,SURG,Surgical 4A,Surgical Ward,Occupied,,0.0,2026-12-15 06:21:42.836146+00:00
-SUR-038,SURG,Post-Op Recovery,High-Dependency,Occupied,,0.0,2026-12-15 05:46:42.836146+00:00
-SUR-039,SURG,Step-Down 4B,Surgical Ward,Occupied,,0.0,2026-12-15 05:30:42.836146+00:00
-SUR-040,SURG,Surgical 4A,High-Dependency,Occupied,,0.0,2026-12-15 09:27:42.836146+00:00
-SUR-041,SURG,Post-Op Recovery,Surgical Ward,Occupied,,0.0,2026-12-15 05:29:42.836146+00:00
-SUR-042,SURG,Step-Down 4B,High-Dependency,Occupied,,0.0,2026-12-15 10:05:42.836146+00:00
-SUR-043,SURG,Surgical 4A,Surgical Ward,Occupied,,0.0,2026-12-15 07:42:42.836146+00:00
-SUR-044,SURG,Post-Op Recovery,High-Dependency,Occupied,,0.0,2026-12-15 08:00:42.836146+00:00
-PED-001,PEDS,Pediatric 2A,Pediatric Ward,Reserved,Reserved for incoming transfer,0.0,2026-12-15 09:07:42.836146+00:00
-PED-002,PEDS,Pediatric Obs 2B,Observation,Occupied,,0.0,2026-12-15 08:56:42.836146+00:00
-PED-003,PEDS,Pediatric 2A,Pediatric Ward,Available,,0.0,2026-12-15 04:52:42.836146+00:00
-PED-004,PEDS,Pediatric Obs 2B,Observation,Maintenance,Preventive equipment check,23.5,2026-12-15 06:11:42.836146+00:00
-PED-005,PEDS,Pediatric 2A,Pediatric Ward,Occupied,,0.0,2026-12-15 07:49:42.836146+00:00
-PED-006,PEDS,Pediatric Obs 2B,Observation,Occupied,,0.0,2026-12-15 07:49:42.836146+00:00
-PED-007,PEDS,Pediatric 2A,Pediatric Ward,Occupied,,0.0,2026-12-15 08:13:42.836146+00:00
-PED-008,PEDS,Pediatric Obs 2B,Observation,Occupied,,0.0,2026-12-15 09:55:42.836146+00:00
-PED-009,PEDS,Pediatric 2A,Pediatric Ward,Occupied,,0.0,2026-12-15 05:15:42.836146+00:00
-PED-010,PEDS,Pediatric Obs 2B,Observation,Available,,0.0,2026-12-15 10:42:42.836146+00:00
-PED-011,PEDS,Pediatric 2A,Pediatric Ward,Occupied,,0.0,2026-12-15 09:45:42.836146+00:00
-PED-012,PEDS,Pediatric Obs 2B,Observation,Occupied,,0.0,2026-12-15 09:25:42.836146+00:00
-PED-013,PEDS,Pediatric 2A,Pediatric Ward,Occupied,,0.0,2026-12-15 09:07:42.836146+00:00
-PED-014,PEDS,Pediatric Obs 2B,Observation,Occupied,,0.0,2026-12-15 10:00:42.836146+00:00
-PED-015,PEDS,Pediatric 2A,Pediatric Ward,Occupied,,0.0,2026-12-15 10:40:42.836146+00:00
-PED-016,PEDS,Pediatric Obs 2B,Observation,Occupied,,0.0,2026-12-15 06:46:42.836146+00:00
-PED-017,PEDS,Pediatric 2A,Pediatric Ward,Occupied,,0.0,2026-12-15 05:02:42.836146+00:00
-PED-018,PEDS,Pediatric Obs 2B,Observation,Occupied,,0.0,2026-12-15 10:03:42.836146+00:00
-PED-019,PEDS,Pediatric 2A,Pediatric Ward,Occupied,,0.0,2026-12-15 09:01:42.836146+00:00
-PED-020,PEDS,Pediatric Obs 2B,Observation,Available,,0.0,2026-12-15 07:47:42.836146+00:00
-PED-021,PEDS,Pediatric 2A,Pediatric Ward,Available,,0.0,2026-12-15 05:17:42.836146+00:00
-PED-022,PEDS,Pediatric Obs 2B,Observation,Occupied,,0.0,2026-12-15 06:40:42.836146+00:00
-PED-023,PEDS,Pediatric 2A,Pediatric Ward,Occupied,,0.0,2026-12-15 06:15:42.836146+00:00
-PED-024,PEDS,Pediatric Obs 2B,Observation,Occupied,,0.0,2026-12-15 07:20:42.836146+00:00
-PED-025,PEDS,Pediatric 2A,Pediatric Ward,Occupied,,0.0,2026-12-15 08:18:42.836146+00:00
-PED-026,PEDS,Pediatric Obs 2B,Observation,Cleaning,EVS turnover scheduled,1.7,2026-12-15 09:36:42.836146+00:00
-PED-027,PEDS,Pediatric 2A,Pediatric Ward,Cleaning,EVS turnover scheduled,1.6,2026-12-15 10:17:42.836146+00:00
-PED-028,PEDS,Pediatric Obs 2B,Observation,Occupied,,0.0,2026-12-15 06:24:42.836146+00:00
-ORT-001,ORTHO,Ortho 5A,Orthopedic Ward,Maintenance,Preventive equipment check,16.7,2026-12-15 05:03:42.836146+00:00
-ORT-002,ORTHO,Mobility Wing 5B,Rehab Bed,Cleaning,EVS turnover scheduled,1.9,2026-12-15 06:24:42.836146+00:00
-ORT-003,ORTHO,Ortho 5A,Orthopedic Ward,Occupied,,0.0,2026-12-15 06:01:42.836146+00:00
-ORT-004,ORTHO,Mobility Wing 5B,Rehab Bed,Occupied,,0.0,2026-12-15 08:13:42.836146+00:00
-ORT-005,ORTHO,Ortho 5A,Orthopedic Ward,Occupied,,0.0,2026-12-15 08:01:42.836146+00:00
-ORT-006,ORTHO,Mobility Wing 5B,Rehab Bed,Occupied,,0.0,2026-12-15 07:01:42.836146+00:00
-ORT-007,ORTHO,Ortho 5A,Orthopedic Ward,Occupied,,0.0,2026-12-15 06:08:42.836146+00:00
-ORT-008,ORTHO,Mobility Wing 5B,Rehab Bed,Occupied,,0.0,2026-12-15 05:46:42.836146+00:00
-ORT-009,ORTHO,Ortho 5A,Orthopedic Ward,Available,,0.0,2026-12-15 10:40:42.836146+00:00
-ORT-010,ORTHO,Mobility Wing 5B,Rehab Bed,Reserved,Reserved for incoming transfer,0.0,2026-12-15 06:51:42.836146+00:00
-ORT-011,ORTHO,Ortho 5A,Orthopedic Ward,Occupied,,0.0,2026-12-15 10:08:42.836146+00:00
-ORT-012,ORTHO,Mobility Wing 5B,Rehab Bed,Occupied,,0.0,2026-12-15 09:04:42.836146+00:00
-ORT-013,ORTHO,Ortho 5A,Orthopedic Ward,Occupied,,0.0,2026-12-15 05:52:42.836146+00:00
-ORT-014,ORTHO,Mobility Wing 5B,Rehab Bed,Occupied,,0.0,2026-12-15 09:18:42.836146+00:00
-ORT-015,ORTHO,Ortho 5A,Orthopedic Ward,Occupied,,0.0,2026-12-15 06:04:42.836146+00:00
-ORT-016,ORTHO,Mobility Wing 5B,Rehab Bed,Occupied,,0.0,2026-12-15 08:02:42.836146+00:00
-ORT-017,ORTHO,Ortho 5A,Orthopedic Ward,Cleaning,EVS turnover scheduled,1.3,2026-12-15 09:24:42.836146+00:00
-ORT-018,ORTHO,Mobility Wing 5B,Rehab Bed,Occupied,,0.0,2026-12-15 06:15:42.836146+00:00
-ORT-019,ORTHO,Ortho 5A,Orthopedic Ward,Available,,0.0,2026-12-15 07:11:42.836146+00:00
-ORT-020,ORTHO,Mobility Wing 5B,Rehab Bed,Occupied,,0.0,2026-12-15 05:15:42.836146+00:00
-ORT-021,ORTHO,Ortho 5A,Orthopedic Ward,Available,,0.0,2026-12-15 05:38:42.836146+00:00
-ORT-022,ORTHO,Mobility Wing 5B,Rehab Bed,Occupied,,0.0,2026-12-15 06:19:42.836146+00:00
-ORT-023,ORTHO,Ortho 5A,Orthopedic Ward,Occupied,,0.0,2026-12-15 07:12:42.836146+00:00
-ORT-024,ORTHO,Mobility Wing 5B,Rehab Bed,Occupied,,0.0,2026-12-15 09:04:42.836146+00:00
-ORT-025,ORTHO,Ortho 5A,Orthopedic Ward,Occupied,,0.0,2026-12-15 08:20:42.836146+00:00
-ORT-026,ORTHO,Mobility Wing 5B,Rehab Bed,Occupied,,0.0,2026-12-15 10:04:42.836146+00:00
-ORT-027,ORTHO,Ortho 5A,Orthopedic Ward,Occupied,,0.0,2026-12-15 08:34:42.836146+00:00
-ORT-028,ORTHO,Mobility Wing 5B,Rehab Bed,Occupied,,0.0,2026-12-15 05:18:42.836146+00:00
+GEN-001,GEN_MED,Ward 3A,General Ward,Occupied,,0.0,2026-12-15 06:25:08.105539+00:00
+GEN-002,GEN_MED,Ward 3B,Telemetry,Occupied,,0.0,2026-12-15 07:12:08.105539+00:00
+GEN-003,GEN_MED,Ward 3C,General Ward,Occupied,,0.0,2026-12-15 09:30:08.105539+00:00
+GEN-004,GEN_MED,Ward 3A,Telemetry,Occupied,,0.0,2026-12-15 06:25:08.105539+00:00
+GEN-005,GEN_MED,Ward 3B,General Ward,Occupied,,0.0,2026-12-15 06:35:08.105539+00:00
+GEN-006,GEN_MED,Ward 3C,Telemetry,Occupied,,0.0,2026-12-15 09:03:08.105539+00:00
+GEN-007,GEN_MED,Ward 3A,General Ward,Occupied,,0.0,2026-12-15 09:38:08.105539+00:00
+GEN-008,GEN_MED,Ward 3B,Telemetry,Cleaning,EVS turnover scheduled,1.5,2026-12-15 10:31:08.105539+00:00
+GEN-009,GEN_MED,Ward 3C,General Ward,Available,,0.0,2026-12-15 10:10:08.105539+00:00
+GEN-010,GEN_MED,Ward 3A,Telemetry,Occupied,,0.0,2026-12-15 11:18:08.105539+00:00
+GEN-011,GEN_MED,Ward 3B,General Ward,Occupied,,0.0,2026-12-15 06:41:08.105539+00:00
+GEN-012,GEN_MED,Ward 3C,Telemetry,Occupied,,0.0,2026-12-15 07:24:08.105539+00:00
+GEN-013,GEN_MED,Ward 3A,General Ward,Reserved,Reserved for incoming transfer,0.0,2026-12-15 07:10:08.105539+00:00
+GEN-014,GEN_MED,Ward 3B,Telemetry,Occupied,,0.0,2026-12-15 06:43:08.105539+00:00
+GEN-015,GEN_MED,Ward 3C,General Ward,Occupied,,0.0,2026-12-15 08:38:08.105539+00:00
+GEN-016,GEN_MED,Ward 3A,Telemetry,Occupied,,0.0,2026-12-15 07:59:08.105539+00:00
+GEN-017,GEN_MED,Ward 3B,General Ward,Maintenance,Preventive equipment check,8.5,2026-12-15 10:40:08.105539+00:00
+GEN-018,GEN_MED,Ward 3C,Telemetry,Occupied,,0.0,2026-12-15 07:23:08.105539+00:00
+GEN-019,GEN_MED,Ward 3A,General Ward,Cleaning,EVS turnover scheduled,1.2,2026-12-15 08:00:08.105539+00:00
+GEN-020,GEN_MED,Ward 3B,Telemetry,Occupied,,0.0,2026-12-15 06:49:08.105539+00:00
+GEN-021,GEN_MED,Ward 3C,General Ward,Cleaning,EVS turnover scheduled,1.5,2026-12-15 08:04:08.105539+00:00
+GEN-022,GEN_MED,Ward 3A,Telemetry,Maintenance,Preventive equipment check,16.1,2026-12-15 09:33:08.105539+00:00
+GEN-023,GEN_MED,Ward 3B,General Ward,Occupied,,0.0,2026-12-15 11:10:08.105539+00:00
+GEN-024,GEN_MED,Ward 3C,Telemetry,Occupied,,0.0,2026-12-15 08:45:08.105539+00:00
+GEN-025,GEN_MED,Ward 3A,General Ward,Occupied,,0.0,2026-12-15 10:04:08.105539+00:00
+GEN-026,GEN_MED,Ward 3B,Telemetry,Occupied,,0.0,2026-12-15 08:55:08.105539+00:00
+GEN-027,GEN_MED,Ward 3C,General Ward,Maintenance,Preventive equipment check,21.4,2026-12-15 09:57:08.105539+00:00
+GEN-028,GEN_MED,Ward 3A,Telemetry,Occupied,,0.0,2026-12-15 11:00:08.105539+00:00
+GEN-029,GEN_MED,Ward 3B,General Ward,Occupied,,0.0,2026-12-15 09:41:08.105539+00:00
+GEN-030,GEN_MED,Ward 3C,Telemetry,Occupied,,0.0,2026-12-15 09:36:08.105539+00:00
+GEN-031,GEN_MED,Ward 3A,General Ward,Occupied,,0.0,2026-12-15 07:26:08.105539+00:00
+GEN-032,GEN_MED,Ward 3B,Telemetry,Occupied,,0.0,2026-12-15 08:03:08.105539+00:00
+GEN-033,GEN_MED,Ward 3C,General Ward,Occupied,,0.0,2026-12-15 06:42:08.105539+00:00
+GEN-034,GEN_MED,Ward 3A,Telemetry,Occupied,,0.0,2026-12-15 07:25:08.105539+00:00
+GEN-035,GEN_MED,Ward 3B,General Ward,Occupied,,0.0,2026-12-15 08:56:08.105539+00:00
+GEN-036,GEN_MED,Ward 3C,Telemetry,Occupied,,0.0,2026-12-15 06:32:08.105539+00:00
+GEN-037,GEN_MED,Ward 3A,General Ward,Occupied,,0.0,2026-12-15 10:21:08.105539+00:00
+GEN-038,GEN_MED,Ward 3B,Telemetry,Occupied,,0.0,2026-12-15 11:12:08.105539+00:00
+GEN-039,GEN_MED,Ward 3C,General Ward,Occupied,,0.0,2026-12-15 10:49:08.105539+00:00
+GEN-040,GEN_MED,Ward 3A,Telemetry,Occupied,,0.0,2026-12-15 07:04:08.105539+00:00
+GEN-041,GEN_MED,Ward 3B,General Ward,Cleaning,EVS turnover scheduled,1.2,2026-12-15 10:23:08.105539+00:00
+GEN-042,GEN_MED,Ward 3C,Telemetry,Occupied,,0.0,2026-12-15 08:23:08.105539+00:00
+GEN-043,GEN_MED,Ward 3A,General Ward,Occupied,,0.0,2026-12-15 10:26:08.105539+00:00
+GEN-044,GEN_MED,Ward 3B,Telemetry,Occupied,,0.0,2026-12-15 07:13:08.105539+00:00
+GEN-045,GEN_MED,Ward 3C,General Ward,Occupied,,0.0,2026-12-15 08:42:08.105539+00:00
+GEN-046,GEN_MED,Ward 3A,Telemetry,Occupied,,0.0,2026-12-15 09:05:08.105539+00:00
+GEN-047,GEN_MED,Ward 3B,General Ward,Occupied,,0.0,2026-12-15 09:33:08.105539+00:00
+GEN-048,GEN_MED,Ward 3C,Telemetry,Occupied,,0.0,2026-12-15 07:37:08.105539+00:00
+GEN-049,GEN_MED,Ward 3A,General Ward,Occupied,,0.0,2026-12-15 09:12:08.105539+00:00
+GEN-050,GEN_MED,Ward 3B,Telemetry,Occupied,,0.0,2026-12-15 10:49:08.105539+00:00
+GEN-051,GEN_MED,Ward 3C,General Ward,Occupied,,0.0,2026-12-15 10:39:08.105539+00:00
+GEN-052,GEN_MED,Ward 3A,Telemetry,Occupied,,0.0,2026-12-15 05:39:08.105539+00:00
+GEN-053,GEN_MED,Ward 3B,General Ward,Occupied,,0.0,2026-12-15 05:58:08.105539+00:00
+GEN-054,GEN_MED,Ward 3C,Telemetry,Occupied,,0.0,2026-12-15 07:12:08.105539+00:00
+GEN-055,GEN_MED,Ward 3A,General Ward,Occupied,,0.0,2026-12-15 09:46:08.105539+00:00
+GEN-056,GEN_MED,Ward 3B,Telemetry,Occupied,,0.0,2026-12-15 05:36:08.105539+00:00
+GEN-057,GEN_MED,Ward 3C,General Ward,Occupied,,0.0,2026-12-15 06:44:08.105539+00:00
+GEN-058,GEN_MED,Ward 3A,Telemetry,Reserved,Reserved for incoming transfer,0.0,2026-12-15 07:06:08.105539+00:00
+GEN-059,GEN_MED,Ward 3B,General Ward,Occupied,,0.0,2026-12-15 08:41:08.105539+00:00
+GEN-060,GEN_MED,Ward 3C,Telemetry,Occupied,,0.0,2026-12-15 09:44:08.105539+00:00
+GEN-061,GEN_MED,Ward 3A,General Ward,Occupied,,0.0,2026-12-15 10:46:08.105539+00:00
+GEN-062,GEN_MED,Ward 3B,Telemetry,Occupied,,0.0,2026-12-15 06:00:08.105539+00:00
+GEN-063,GEN_MED,Ward 3C,General Ward,Occupied,,0.0,2026-12-15 08:39:08.105539+00:00
+GEN-064,GEN_MED,Ward 3A,Telemetry,Occupied,,0.0,2026-12-15 10:09:08.105539+00:00
+EME-001,EMERG,ED Bay A,Emergency Bay,Occupied,,0.0,2026-12-15 06:43:08.105539+00:00
+EME-002,EMERG,ED Observation,High-Dependency,Occupied,,0.0,2026-12-15 10:51:08.105539+00:00
+EME-003,EMERG,Trauma Stabilization,Emergency Bay,Cleaning,EVS turnover scheduled,1.2,2026-12-15 08:26:08.105539+00:00
+EME-004,EMERG,ED Bay A,High-Dependency,Occupied,,0.0,2026-12-15 05:48:08.105539+00:00
+EME-005,EMERG,ED Observation,Emergency Bay,Occupied,,0.0,2026-12-15 07:58:08.105539+00:00
+EME-006,EMERG,Trauma Stabilization,High-Dependency,Maintenance,Preventive equipment check,14.5,2026-12-15 09:46:08.105539+00:00
+EME-007,EMERG,ED Bay A,Emergency Bay,Occupied,,0.0,2026-12-15 09:23:08.105539+00:00
+EME-008,EMERG,ED Observation,High-Dependency,Occupied,,0.0,2026-12-15 08:16:08.105539+00:00
+EME-009,EMERG,Trauma Stabilization,Emergency Bay,Available,,0.0,2026-12-15 08:45:08.105539+00:00
+EME-010,EMERG,ED Bay A,High-Dependency,Occupied,,0.0,2026-12-15 11:13:08.105539+00:00
+EME-011,EMERG,ED Observation,Emergency Bay,Reserved,Reserved for incoming transfer,0.0,2026-12-15 06:27:08.105539+00:00
+EME-012,EMERG,Trauma Stabilization,High-Dependency,Occupied,,0.0,2026-12-15 06:02:08.105539+00:00
+EME-013,EMERG,ED Bay A,Emergency Bay,Occupied,,0.0,2026-12-15 10:31:08.105539+00:00
+EME-014,EMERG,ED Observation,High-Dependency,Occupied,,0.0,2026-12-15 08:04:08.105539+00:00
+EME-015,EMERG,Trauma Stabilization,Emergency Bay,Occupied,,0.0,2026-12-15 10:42:08.105539+00:00
+EME-016,EMERG,ED Bay A,High-Dependency,Occupied,,0.0,2026-12-15 07:22:08.105539+00:00
+EME-017,EMERG,ED Observation,Emergency Bay,Occupied,,0.0,2026-12-15 09:41:08.105539+00:00
+EME-018,EMERG,Trauma Stabilization,High-Dependency,Occupied,,0.0,2026-12-15 07:26:08.105539+00:00
+EME-019,EMERG,ED Bay A,Emergency Bay,Occupied,,0.0,2026-12-15 07:02:08.105539+00:00
+EME-020,EMERG,ED Observation,High-Dependency,Occupied,,0.0,2026-12-15 06:48:08.105539+00:00
+EME-021,EMERG,Trauma Stabilization,Emergency Bay,Occupied,,0.0,2026-12-15 10:42:08.105539+00:00
+EME-022,EMERG,ED Bay A,High-Dependency,Occupied,,0.0,2026-12-15 05:55:08.105539+00:00
+EME-023,EMERG,ED Observation,Emergency Bay,Occupied,,0.0,2026-12-15 09:59:08.105539+00:00
+EME-024,EMERG,Trauma Stabilization,High-Dependency,Occupied,,0.0,2026-12-15 11:07:08.105539+00:00
+EME-025,EMERG,ED Bay A,Emergency Bay,Occupied,,0.0,2026-12-15 08:04:08.105539+00:00
+EME-026,EMERG,ED Observation,High-Dependency,Occupied,,0.0,2026-12-15 09:09:08.105539+00:00
+EME-027,EMERG,Trauma Stabilization,Emergency Bay,Occupied,,0.0,2026-12-15 06:26:08.105539+00:00
+EME-028,EMERG,ED Bay A,High-Dependency,Occupied,,0.0,2026-12-15 06:34:08.105539+00:00
+EME-029,EMERG,ED Observation,Emergency Bay,Occupied,,0.0,2026-12-15 09:28:08.105539+00:00
+EME-030,EMERG,Trauma Stabilization,High-Dependency,Occupied,,0.0,2026-12-15 05:42:08.105539+00:00
+EME-031,EMERG,ED Bay A,Emergency Bay,Occupied,,0.0,2026-12-15 09:37:08.105539+00:00
+EME-032,EMERG,ED Observation,High-Dependency,Cleaning,EVS turnover scheduled,1.3,2026-12-15 09:50:08.105539+00:00
+EME-033,EMERG,Trauma Stabilization,Emergency Bay,Occupied,,0.0,2026-12-15 05:48:08.105539+00:00
+EME-034,EMERG,ED Bay A,High-Dependency,Occupied,,0.0,2026-12-15 10:22:08.105539+00:00
+EME-035,EMERG,ED Observation,Emergency Bay,Occupied,,0.0,2026-12-15 11:05:08.105539+00:00
+EME-036,EMERG,Trauma Stabilization,High-Dependency,Occupied,,0.0,2026-12-15 08:46:08.105539+00:00
+SUR-001,SURG,Surgical 4A,Surgical Ward,Occupied,,0.0,2026-12-15 09:59:08.105539+00:00
+SUR-002,SURG,Post-Op Recovery,High-Dependency,Occupied,,0.0,2026-12-15 10:34:08.105539+00:00
+SUR-003,SURG,Step-Down 4B,Surgical Ward,Cleaning,EVS turnover scheduled,1.5,2026-12-15 10:37:08.105539+00:00
+SUR-004,SURG,Surgical 4A,High-Dependency,Occupied,,0.0,2026-12-15 08:21:08.105539+00:00
+SUR-005,SURG,Post-Op Recovery,Surgical Ward,Reserved,Reserved for incoming transfer,0.0,2026-12-15 07:14:08.105539+00:00
+SUR-006,SURG,Step-Down 4B,High-Dependency,Maintenance,Preventive equipment check,16.5,2026-12-15 10:10:08.105539+00:00
+SUR-007,SURG,Surgical 4A,Surgical Ward,Available,,0.0,2026-12-15 06:35:08.105539+00:00
+SUR-008,SURG,Post-Op Recovery,High-Dependency,Occupied,,0.0,2026-12-15 07:07:08.105539+00:00
+SUR-009,SURG,Step-Down 4B,Surgical Ward,Occupied,,0.0,2026-12-15 06:58:08.105539+00:00
+SUR-010,SURG,Surgical 4A,High-Dependency,Available,,0.0,2026-12-15 10:34:08.105539+00:00
+SUR-011,SURG,Post-Op Recovery,Surgical Ward,Occupied,,0.0,2026-12-15 10:37:08.105539+00:00
+SUR-012,SURG,Step-Down 4B,High-Dependency,Occupied,,0.0,2026-12-15 05:51:08.105539+00:00
+SUR-013,SURG,Surgical 4A,Surgical Ward,Occupied,,0.0,2026-12-15 08:59:08.105539+00:00
+SUR-014,SURG,Post-Op Recovery,High-Dependency,Occupied,,0.0,2026-12-15 09:34:08.105539+00:00
+SUR-015,SURG,Step-Down 4B,Surgical Ward,Occupied,,0.0,2026-12-15 08:27:08.105539+00:00
+SUR-016,SURG,Surgical 4A,High-Dependency,Occupied,,0.0,2026-12-15 07:25:08.105539+00:00
+SUR-017,SURG,Post-Op Recovery,Surgical Ward,Occupied,,0.0,2026-12-15 05:41:08.105539+00:00
+SUR-018,SURG,Step-Down 4B,High-Dependency,Occupied,,0.0,2026-12-15 09:39:08.105539+00:00
+SUR-019,SURG,Surgical 4A,Surgical Ward,Available,,0.0,2026-12-15 05:52:08.105539+00:00
+SUR-020,SURG,Post-Op Recovery,High-Dependency,Occupied,,0.0,2026-12-15 11:12:08.105539+00:00
+SUR-021,SURG,Step-Down 4B,Surgical Ward,Occupied,,0.0,2026-12-15 08:03:08.105539+00:00
+SUR-022,SURG,Surgical 4A,High-Dependency,Cleaning,EVS turnover scheduled,1.5,2026-12-15 10:43:08.105539+00:00
+SUR-023,SURG,Post-Op Recovery,Surgical Ward,Cleaning,EVS turnover scheduled,0.7,2026-12-15 08:52:08.105539+00:00
+SUR-024,SURG,Step-Down 4B,High-Dependency,Occupied,,0.0,2026-12-15 05:37:08.105539+00:00
+SUR-025,SURG,Surgical 4A,Surgical Ward,Occupied,,0.0,2026-12-15 07:49:08.105539+00:00
+SUR-026,SURG,Post-Op Recovery,High-Dependency,Occupied,,0.0,2026-12-15 05:49:08.105539+00:00
+SUR-027,SURG,Step-Down 4B,Surgical Ward,Occupied,,0.0,2026-12-15 06:35:08.105539+00:00
+SUR-028,SURG,Surgical 4A,High-Dependency,Occupied,,0.0,2026-12-15 08:35:08.105539+00:00
+SUR-029,SURG,Post-Op Recovery,Surgical Ward,Occupied,,0.0,2026-12-15 06:42:08.105539+00:00
+SUR-030,SURG,Step-Down 4B,High-Dependency,Occupied,,0.0,2026-12-15 11:14:08.105539+00:00
+SUR-031,SURG,Surgical 4A,Surgical Ward,Occupied,,0.0,2026-12-15 10:42:08.105539+00:00
+SUR-032,SURG,Post-Op Recovery,High-Dependency,Occupied,,0.0,2026-12-15 06:26:08.105539+00:00
+SUR-033,SURG,Step-Down 4B,Surgical Ward,Occupied,,0.0,2026-12-15 06:38:08.105539+00:00
+SUR-034,SURG,Surgical 4A,High-Dependency,Occupied,,0.0,2026-12-15 09:58:08.105539+00:00
+SUR-035,SURG,Post-Op Recovery,Surgical Ward,Occupied,,0.0,2026-12-15 08:12:08.105539+00:00
+SUR-036,SURG,Step-Down 4B,High-Dependency,Available,,0.0,2026-12-15 07:45:08.105539+00:00
+SUR-037,SURG,Surgical 4A,Surgical Ward,Occupied,,0.0,2026-12-15 06:12:08.105539+00:00
+SUR-038,SURG,Post-Op Recovery,High-Dependency,Occupied,,0.0,2026-12-15 07:46:08.105539+00:00
+SUR-039,SURG,Step-Down 4B,Surgical Ward,Occupied,,0.0,2026-12-15 08:54:08.105539+00:00
+SUR-040,SURG,Surgical 4A,High-Dependency,Occupied,,0.0,2026-12-15 09:08:08.105539+00:00
+SUR-041,SURG,Post-Op Recovery,Surgical Ward,Occupied,,0.0,2026-12-15 08:49:08.105539+00:00
+SUR-042,SURG,Step-Down 4B,High-Dependency,Occupied,,0.0,2026-12-15 07:29:08.105539+00:00
+SUR-043,SURG,Surgical 4A,Surgical Ward,Occupied,,0.0,2026-12-15 06:13:08.105539+00:00
+SUR-044,SURG,Post-Op Recovery,High-Dependency,Maintenance,Preventive equipment check,14.2,2026-12-15 09:53:08.105539+00:00
+PED-001,PEDS,Pediatric 2A,Pediatric Ward,Available,,0.0,2026-12-15 09:28:08.105539+00:00
+PED-002,PEDS,Pediatric Obs 2B,Observation,Occupied,,0.0,2026-12-15 08:21:08.105539+00:00
+PED-003,PEDS,Pediatric 2A,Pediatric Ward,Occupied,,0.0,2026-12-15 06:10:08.105539+00:00
+PED-004,PEDS,Pediatric Obs 2B,Observation,Occupied,,0.0,2026-12-15 06:18:08.105539+00:00
+PED-005,PEDS,Pediatric 2A,Pediatric Ward,Occupied,,0.0,2026-12-15 11:05:08.105539+00:00
+PED-006,PEDS,Pediatric Obs 2B,Observation,Occupied,,0.0,2026-12-15 10:16:08.105539+00:00
+PED-007,PEDS,Pediatric 2A,Pediatric Ward,Occupied,,0.0,2026-12-15 09:56:08.105539+00:00
+PED-008,PEDS,Pediatric Obs 2B,Observation,Occupied,,0.0,2026-12-15 09:52:08.105539+00:00
+PED-009,PEDS,Pediatric 2A,Pediatric Ward,Occupied,,0.0,2026-12-15 07:58:08.105539+00:00
+PED-010,PEDS,Pediatric Obs 2B,Observation,Cleaning,EVS turnover scheduled,1.1,2026-12-15 11:03:08.105539+00:00
+PED-011,PEDS,Pediatric 2A,Pediatric Ward,Available,,0.0,2026-12-15 09:08:08.105539+00:00
+PED-012,PEDS,Pediatric Obs 2B,Observation,Occupied,,0.0,2026-12-15 08:15:08.105539+00:00
+PED-013,PEDS,Pediatric 2A,Pediatric Ward,Occupied,,0.0,2026-12-15 10:44:08.105539+00:00
+PED-014,PEDS,Pediatric Obs 2B,Observation,Occupied,,0.0,2026-12-15 06:25:08.105539+00:00
+PED-015,PEDS,Pediatric 2A,Pediatric Ward,Occupied,,0.0,2026-12-15 11:02:08.105539+00:00
+PED-016,PEDS,Pediatric Obs 2B,Observation,Occupied,,0.0,2026-12-15 05:52:08.105539+00:00
+PED-017,PEDS,Pediatric 2A,Pediatric Ward,Occupied,,0.0,2026-12-15 10:45:08.105539+00:00
+PED-018,PEDS,Pediatric Obs 2B,Observation,Occupied,,0.0,2026-12-15 06:21:08.105539+00:00
+PED-019,PEDS,Pediatric 2A,Pediatric Ward,Occupied,,0.0,2026-12-15 06:00:08.105539+00:00
+PED-020,PEDS,Pediatric Obs 2B,Observation,Occupied,,0.0,2026-12-15 05:33:08.105539+00:00
+PED-021,PEDS,Pediatric 2A,Pediatric Ward,Maintenance,Preventive equipment check,20.4,2026-12-15 06:44:08.105539+00:00
+PED-022,PEDS,Pediatric Obs 2B,Observation,Occupied,,0.0,2026-12-15 07:32:08.105539+00:00
+PED-023,PEDS,Pediatric 2A,Pediatric Ward,Available,,0.0,2026-12-15 06:44:08.105539+00:00
+PED-024,PEDS,Pediatric Obs 2B,Observation,Available,,0.0,2026-12-15 10:33:08.105539+00:00
+PED-025,PEDS,Pediatric 2A,Pediatric Ward,Reserved,Reserved for incoming transfer,0.0,2026-12-15 08:10:08.105539+00:00
+PED-026,PEDS,Pediatric Obs 2B,Observation,Occupied,,0.0,2026-12-15 08:18:08.105539+00:00
+PED-027,PEDS,Pediatric 2A,Pediatric Ward,Cleaning,EVS turnover scheduled,1.8,2026-12-15 08:36:08.105539+00:00
+PED-028,PEDS,Pediatric Obs 2B,Observation,Occupied,,0.0,2026-12-15 09:04:08.105539+00:00
+ORT-001,ORTHO,Ortho 5A,Orthopedic Ward,Available,,0.0,2026-12-15 07:29:08.105539+00:00
+ORT-002,ORTHO,Mobility Wing 5B,Rehab Bed,Occupied,,0.0,2026-12-15 06:35:08.105539+00:00
+ORT-003,ORTHO,Ortho 5A,Orthopedic Ward,Occupied,,0.0,2026-12-15 08:11:08.105539+00:00
+ORT-004,ORTHO,Mobility Wing 5B,Rehab Bed,Occupied,,0.0,2026-12-15 07:36:08.105539+00:00
+ORT-005,ORTHO,Ortho 5A,Orthopedic Ward,Occupied,,0.0,2026-12-15 09:38:08.105539+00:00
+ORT-006,ORTHO,Mobility Wing 5B,Rehab Bed,Occupied,,0.0,2026-12-15 07:00:08.105539+00:00
+ORT-007,ORTHO,Ortho 5A,Orthopedic Ward,Occupied,,0.0,2026-12-15 10:09:08.105539+00:00
+ORT-008,ORTHO,Mobility Wing 5B,Rehab Bed,Occupied,,0.0,2026-12-15 07:14:08.105539+00:00
+ORT-009,ORTHO,Ortho 5A,Orthopedic Ward,Occupied,,0.0,2026-12-15 06:15:08.105539+00:00
+ORT-010,ORTHO,Mobility Wing 5B,Rehab Bed,Occupied,,0.0,2026-12-15 10:34:08.105539+00:00
+ORT-011,ORTHO,Ortho 5A,Orthopedic Ward,Occupied,,0.0,2026-12-15 07:42:08.105539+00:00
+ORT-012,ORTHO,Mobility Wing 5B,Rehab Bed,Occupied,,0.0,2026-12-15 10:47:08.105539+00:00
+ORT-013,ORTHO,Ortho 5A,Orthopedic Ward,Occupied,,0.0,2026-12-15 07:03:08.105539+00:00
+ORT-014,ORTHO,Mobility Wing 5B,Rehab Bed,Occupied,,0.0,2026-12-15 10:51:08.105539+00:00
+ORT-015,ORTHO,Ortho 5A,Orthopedic Ward,Reserved,Reserved for incoming transfer,0.0,2026-12-15 05:48:08.105539+00:00
+ORT-016,ORTHO,Mobility Wing 5B,Rehab Bed,Occupied,,0.0,2026-12-15 10:32:08.105539+00:00
+ORT-017,ORTHO,Ortho 5A,Orthopedic Ward,Maintenance,Preventive equipment check,23.3,2026-12-15 06:36:08.105539+00:00
+ORT-018,ORTHO,Mobility Wing 5B,Rehab Bed,Cleaning,EVS turnover scheduled,1.4,2026-12-15 06:43:08.105539+00:00
+ORT-019,ORTHO,Ortho 5A,Orthopedic Ward,Available,,0.0,2026-12-15 06:38:08.105539+00:00
+ORT-020,ORTHO,Mobility Wing 5B,Rehab Bed,Occupied,,0.0,2026-12-15 05:45:08.105539+00:00
+ORT-021,ORTHO,Ortho 5A,Orthopedic Ward,Occupied,,0.0,2026-12-15 09:51:08.105539+00:00
+ORT-022,ORTHO,Mobility Wing 5B,Rehab Bed,Occupied,,0.0,2026-12-15 07:51:08.105539+00:00
+ORT-023,ORTHO,Ortho 5A,Orthopedic Ward,Occupied,,0.0,2026-12-15 10:47:08.105539+00:00
+ORT-024,ORTHO,Mobility Wing 5B,Rehab Bed,Available,,0.0,2026-12-15 07:42:08.105539+00:00
+ORT-025,ORTHO,Ortho 5A,Orthopedic Ward,Occupied,,0.0,2026-12-15 10:20:08.105539+00:00
+ORT-026,ORTHO,Mobility Wing 5B,Rehab Bed,Cleaning,EVS turnover scheduled,1.3,2026-12-15 07:57:08.105539+00:00
+ORT-027,ORTHO,Ortho 5A,Orthopedic Ward,Occupied,,0.0,2026-12-15 08:35:08.105539+00:00
+ORT-028,ORTHO,Mobility Wing 5B,Rehab Bed,Occupied,,0.0,2026-12-15 08:15:08.105539+00:00

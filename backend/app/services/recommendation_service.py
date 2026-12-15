@@ -3,8 +3,9 @@
 from __future__ import annotations
 
 import json
+from collections import defaultdict
 from datetime import datetime, timezone
-from typing import Any, Dict, Optional
+from typing import Any, Dict, List, Optional
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -29,17 +30,24 @@ def list_recommendations(
         stmt = stmt.where(Recommendation.category == category)
 
     rows = db.execute(stmt).all()
+    rec_ids = [rec.id for rec, _, _ in rows]
+    decisions_by_rec: Dict[int, List[AdministrativeDecision]] = defaultdict(list)
+    if rec_ids:
+        all_rec_decisions = db.scalars(
+            select(AdministrativeDecision)
+            .where(AdministrativeDecision.recommendation_id.in_(rec_ids))
+            .order_by(AdministrativeDecision.decided_at.desc())
+        ).all()
+        for dec in all_rec_decisions:
+            decisions_by_rec[dec.recommendation_id].append(dec)
+
     items = []
     for rec, d_code, d_name in rows:
         try:
             evidence = json.loads(rec.evidence_json)
-        except Exception:
+        except json.JSONDecodeError:
             evidence = {}
-        decisions = db.scalars(
-            select(AdministrativeDecision)
-            .where(AdministrativeDecision.recommendation_id == rec.id)
-            .order_by(AdministrativeDecision.decided_at.desc())
-        ).all()
+        decisions = decisions_by_rec.get(rec.id, [])
 
         items.append(
             {

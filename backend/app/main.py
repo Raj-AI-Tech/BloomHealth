@@ -34,6 +34,8 @@ from app.database.seed import seed_database
 async def lifespan(_app: FastAPI):
     """Initialize database and ensure synthetic demo dataset & ML model are ready."""
     logger.info("Starting BloomHealth API...")
+    if settings.app_env != "development" and "change-in-production" in settings.secret_key:
+        logger.warning("Default SECRET_KEY detected outside development; configure SECRET_KEY env var.")
     db = SessionLocal()
     try:
         counts = seed_database(db)

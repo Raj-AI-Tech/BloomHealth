@@ -6,7 +6,7 @@ import math
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 
 import numpy as np
 import pandas as pd
@@ -90,7 +90,7 @@ DEPARTMENTS_SPEC: List[Dict[str, Any]] = [
     },
 ]
 
-INVENTORY_SPEC: List[Dict[str, Any]] = [
+INVENTORY_SPEC: List[Tuple[str, str, str, str, float, int, str, float]] = [
     ("INV-001", "Nitrile Examination Gloves (Box/100)", "PPE", "boxes", 145.0, 4, "All Departments", 3.4),
     ("INV-002", "Sterile Surgical Gloves (Pair)", "PPE", "pairs", 92.0, 5, "Surgery", 3.1),
     ("INV-003", "3-Ply Surgical Face Masks (Box/50)", "PPE", "boxes", 110.0, 4, "All Departments", 6.2),
@@ -253,7 +253,7 @@ def generate_synthetic_hospital_data(
                     "status": st,
                     "notes": note,
                     "expected_turnover_hours": turnover,
-                    "last_updated": now_ts - timedelta(minutes=int(rng.integers(5, 360))),
+                    "last_updated": now_ts - timedelta(minutes=int(rng.uniform(5, 360))),
                 }
             )
 
@@ -291,7 +291,7 @@ def generate_synthetic_hospital_data(
             trend = 1.0 + 0.05 * (d_idx / max(1, admission_days - 1))
 
             # Occasional surge episodes with 2-day autocorrelation
-            surge = bool(rng.random() < 0.045)
+            surge = (rng.random() < 0.045)
             if surge:
                 surge_boost = float(rng.uniform(0.22, 0.42))
             else:
@@ -301,14 +301,14 @@ def generate_synthetic_hospital_data(
             prev_anomaly = ar_noise
 
             expected_mean = max(2.0, base * dow_factor * seasonal * trend * (1.0 + surge_boost + ar_noise))
-            total_adm = int(max(1, rng.poisson(expected_mean)))
+            total_adm = (max(1, rng.poisson(expected_mean)))
 
             em_count = int(np.clip(round(total_adm * (em_ratio + (0.12 if surge else 0.0))), 0, total_adm))
             sched_count = total_adm - em_count
 
             # Discharges track recent admissions + bed turnover rate
             discharge_mean = max(1.0, expected_mean * (0.94 if dow < 5 else 0.85) * (0.85 + 0.3 * dis_rate))
-            discharges = int(max(0, rng.poisson(discharge_mean)))
+            discharges = (max(0, rng.poisson(discharge_mean)))
 
             adm_rows.append(
                 {
@@ -376,13 +376,17 @@ def generate_synthetic_hospital_data(
     for s in staff_list:
         staff_by_dept[s["department_code"]].append(s)
 
-    # Track hours in the current/upcoming 7-day window (ref_date .. ref_date + 6)
-    window_end = ref_date + timedelta(days=6)
+    # Track hours per ISO week (staff_code, iso_year, iso_week) across all generated days
+    # and prevent Night -> Morning rest violations in synthetic assignments
+    iso_week_hours: Dict[tuple, int] = {}
+    ref_iso = ref_date.isocalendar()
+    prev_night_staff: set[str] = set()
 
     for day_offset in range(total_shift_days):
         s_date = shift_start + timedelta(days=day_offset)
-        is_future_window = ref_date <= s_date <= window_end
+        s_iso = s_date.isocalendar()
         assigned_today: set[str] = set()
+        night_tonight: set[str] = set()
 
         for spec in DEPARTMENTS_SPEC:
             d_code = spec["code"]
@@ -417,22 +421,33 @@ def generate_synthetic_hospital_data(
                 elif s_date == ref_date and d_code == "EMERG" and st_type == "Night":
                     target_fill = max(1, req - 1)
 
-                # Prefer staff matching preferred_shift first
+                # Respect daily single-shift, Night->Morning rest, and ISO-week working-hour cap
                 candidates = [
                     s for s in pool
                     if s["staff_code"] not in assigned_today
-                    and (not is_future_window or s["assigned_hours_week"] + 8 <= s["max_weekly_hours"])
+                    and not (st_type == "Morning" and s["staff_code"] in prev_night_staff)
+                    and iso_week_hours.get((s["staff_code"], s_iso.year, s_iso.week), 0) + 8 <= s["max_weekly_hours"]
                 ]
-                candidates.sort(key=lambda x: (0 if x["preferred_shift"] == st_type else 1, x["assigned_hours_week"]))
+                candidates.sort(
+                    key=lambda x: (
+                        0 if x["preferred_shift"] == st_type else 1,
+                        iso_week_hours.get((x["staff_code"], s_iso.year, s_iso.week), 0),
+                    )
+                )
 
                 chosen = candidates[:target_fill]
                 for c in chosen:
-                    assigned_today.add(c["staff_code"])
-                    if is_future_window:
+                    sc = c["staff_code"]
+                    assigned_today.add(sc)
+                    if st_type == "Night":
+                        night_tonight.add(sc)
+                    wk_key = (sc, s_iso.year, s_iso.week)
+                    iso_week_hours[wk_key] = iso_week_hours.get(wk_key, 0) + 8
+                    if (s_iso.year, s_iso.week) == (ref_iso.year, ref_iso.week):
                         c["assigned_hours_week"] += 8
                     assignments.append(
                         {
-                            "staff_code": c["staff_code"],
+                            "staff_code": sc,
                             "shift_date": s_date,
                             "department_code": d_code,
                             "shift_type": st_type,
@@ -440,6 +455,8 @@ def generate_synthetic_hospital_data(
                             "is_proposed": False,
                         }
                     )
+
+        prev_night_staff = night_tonight
 
     # 6. Inventory Items (28 items) & 180 days of daily usage linked to admissions
     daily_total_adm = (

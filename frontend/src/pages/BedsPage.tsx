@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { BedDouble, Search, Wrench } from 'lucide-react';
 import { fetchBedForecast, fetchBeds, updateBedStatus } from '../services/apiClient';

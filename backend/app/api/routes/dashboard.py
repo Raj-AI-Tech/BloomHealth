@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy import select
@@ -10,7 +10,7 @@ from sqlalchemy.orm import Session
 
 from app.api.dependencies import require_demo_admin
 from app.database.connection import get_db
-from app.models import Department, SystemSetting, User
+from app.models import Department, Shift, SystemSetting, User
 from app.schemas.common import DepartmentThresholdUpdate, SettingUpdateRequest
 from app.services.dashboard_service import get_dashboard_overview
 from app.services.intelligence_sync import sync_operational_intelligence
@@ -67,6 +67,20 @@ def update_department_thresholds(
     dept.min_staff_morning = payload.min_staff_morning
     dept.min_staff_evening = payload.min_staff_evening
     dept.min_staff_night = payload.min_staff_night
+
+    # Propagate updated minimum staffing assumptions to current/future shift slots
+    future_shifts = db.scalars(
+        select(Shift).where(Shift.department_id == dept.id, Shift.shift_date >= date.today())
+    ).all()
+    req_by_type = {
+        "Morning": payload.min_staff_morning,
+        "Evening": payload.min_staff_evening,
+        "Night": payload.min_staff_night,
+    }
+    for sh in future_shifts:
+        if sh.shift_type in req_by_type:
+            sh.required_staff = req_by_type[sh.shift_type]
+
     db.commit()
 
     sync_operational_intelligence(db)
@@ -101,9 +115,9 @@ def update_settings(
     for k, v in payload.updates.items():
         row = db.scalar(select(SystemSetting).where(SystemSetting.key == k))
         if row:
-            row.value = str(v)
+            row.value = v
             row.updated_at = now
         else:
-            db.add(SystemSetting(key=k, value=str(v), description="", updated_at=now))
+            db.add(SystemSetting(key=k, value=v, description="", updated_at=now))
     db.commit()
     return {"status": "updated", "updated_keys": list(payload.updates.keys())}

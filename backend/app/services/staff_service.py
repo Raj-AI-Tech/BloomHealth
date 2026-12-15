@@ -83,8 +83,8 @@ def get_staff_availability_summary(db: Session) -> Dict[str, Any]:
     upcoming_shifts = db.scalars(
         select(Shift).where(Shift.shift_date >= today, Shift.shift_date <= window_end)
     ).all()
-    if not upcoming_shifts:
-        # Fallback to latest 3 shift dates in DB
+    if len(upcoming_shifts) < 15:
+        # Fallback to latest 3 shift dates in DB if calendar advanced near/past end of seeded window
         max_sd = db.scalar(select(func.max(Shift.shift_date)))
         if max_sd:
             upcoming_shifts = db.scalars(

@@ -1,29 +1,29 @@
 item_code,name,category,unit,current_stock,avg_daily_usage,min_stock_threshold,safety_stock,target_stock,supplier_lead_time_days,reorder_quantity,primary_department,last_updated
-INV-001,Nitrile Examination Gloves (Box/100),PPE,boxes,574.0,168.84,675.0,422.0,1857.0,4,1283.0,All Departments,2026-12-15 10:51:42.836146+00:00
-INV-002,Sterile Surgical Gloves (Pair),PPE,pairs,307.0,99.18,496.0,248.0,1190.0,5,883.0,Surgery,2026-12-15 10:51:42.836146+00:00
-INV-003,3-Ply Surgical Face Masks (Box/50),PPE,boxes,729.0,117.57,470.0,294.0,1293.0,4,564.0,All Departments,2026-12-15 10:51:42.836146+00:00
-INV-004,N95 Particulate Respirators (Box/20),PPE,boxes,175.0,54.76,329.0,137.0,712.0,6,537.0,Emergency,2026-12-15 10:51:42.836146+00:00
-INV-005,Disposable Isolation Gowns,PPE,units,810.0,168.69,843.0,422.0,2024.0,5,1214.0,General Medicine,2026-12-15 10:51:42.836146+00:00
-INV-006,Protective Face Shields,PPE,units,380.0,44.76,224.0,112.0,537.0,5,157.0,Emergency,2026-12-15 10:51:42.836146+00:00
-INV-007,5mL Sterile Luer-Lock Syringes,Consumables,units,2232.0,301.62,905.0,754.0,3016.0,3,784.0,All Departments,2026-12-15 10:51:42.836146+00:00
-INV-008,10mL Sterile Syringes,Consumables,units,1680.0,204.83,614.0,512.0,2048.0,3,368.0,General Medicine,2026-12-15 10:51:42.836146+00:00
-INV-009,20G IV Cannula Catheters,IV & Fluids,units,570.0,139.11,556.0,348.0,1530.0,4,960.0,Emergency,2026-12-15 10:51:42.836146+00:00
-INV-010,0.9% Sodium Chloride IV Bag 1000mL,IV & Fluids,bags,453.0,129.53,518.0,324.0,1425.0,4,972.0,General Medicine,2026-12-15 10:51:42.836146+00:00
-INV-011,Lactated Ringer's IV Bag 1000mL,IV & Fluids,bags,614.0,90.32,361.0,226.0,994.0,4,380.0,Surgery,2026-12-15 10:51:42.836146+00:00
-INV-012,5% Dextrose IV Solution 500mL,IV & Fluids,bags,530.0,67.1,336.0,168.0,805.0,5,275.0,Pediatrics,2026-12-15 10:51:42.836146+00:00
-INV-013,IV Infusion Tubing Sets,IV & Fluids,sets,870.0,147.46,590.0,369.0,1622.0,4,752.0,All Departments,2026-12-15 10:51:42.836146+00:00
-INV-014,Sterile Gauze Swabs 4x4 (Pack/50),Wound Care,packs,868.0,133.53,401.0,334.0,1335.0,3,467.0,Surgery,2026-12-15 10:51:42.836146+00:00
-INV-015,Elastic Compression Bandages 10cm,Wound Care,rolls,410.0,93.26,373.0,233.0,1026.0,4,616.0,Orthopedics,2026-12-15 10:51:42.836146+00:00
-INV-016,Transparent Film Dressings,Wound Care,units,1363.0,168.29,673.0,421.0,1851.0,4,488.0,General Medicine,2026-12-15 10:51:42.836146+00:00
-INV-017,Adhesive Surgical Tape Rolls,Wound Care,rolls,725.0,80.57,242.0,201.0,806.0,3,81.0,Surgery,2026-12-15 10:51:42.836146+00:00
-INV-018,Orthopedic Casting Plaster Rolls,Wound Care,rolls,179.0,38.89,233.0,97.0,506.0,6,327.0,Orthopedics,2026-12-15 10:51:42.836146+00:00
-INV-019,Alcohol-Based Hand Sanitizer 500mL,Sanitation,bottles,229.0,76.41,229.0,191.0,764.0,3,535.0,All Departments,2026-12-15 10:51:42.836146+00:00
-INV-020,Hospital Surface Disinfectant Wipes (Canister),Sanitation,canisters,434.0,83.45,334.0,209.0,918.0,4,484.0,All Departments,2026-12-15 10:51:42.836146+00:00
-INV-021,Chlorhexidine Skin Prep Applicators,Sanitation,units,747.0,102.31,512.0,256.0,1228.0,5,481.0,Surgery,2026-12-15 10:51:42.836146+00:00
-INV-022,Sterile Surgical Sutures Pack,Surgical Supplies,packs,280.0,57.23,343.0,143.0,744.0,6,464.0,Surgery,2026-12-15 10:51:42.836146+00:00
-INV-023,Disposable Surgical Drape Kits,Surgical Supplies,kits,281.0,37.02,185.0,93.0,444.0,5,163.0,Surgery,2026-12-15 10:51:42.836146+00:00
-INV-024,Pulse Oximeter Disposable Sensors,Consumables,units,287.0,73.49,367.0,184.0,882.0,5,595.0,Emergency,2026-12-15 10:51:42.836146+00:00
-INV-025,Oxygen Nasal Cannula Tubing,Consumables,units,709.0,110.75,443.0,277.0,1218.0,4,509.0,General Medicine,2026-12-15 10:51:42.836146+00:00
-INV-026,Blood Collection Vacuum Tubes (Box/100),Consumables,boxes,381.0,48.85,147.0,122.0,488.0,3,107.0,All Departments,2026-12-15 10:51:42.836146+00:00
-INV-027,Pediatric Nebulizer Mask Kits,Consumables,kits,143.0,34.16,171.0,85.0,410.0,5,267.0,Pediatrics,2026-12-15 10:51:42.836146+00:00
-INV-028,Sterile Bedside Dressing Packs,Wound Care,packs,1040.0,123.79,495.0,309.0,1362.0,4,322.0,General Medicine,2026-12-15 10:51:42.836146+00:00
+INV-001,Nitrile Examination Gloves (Box/100),PPE,boxes,571.0,167.93,672.0,420.0,1847.0,4,1276.0,All Departments,2026-12-15 11:25:08.105539+00:00
+INV-002,Sterile Surgical Gloves (Pair),PPE,pairs,307.0,98.88,494.0,247.0,1187.0,5,880.0,Surgery,2026-12-15 11:25:08.105539+00:00
+INV-003,3-Ply Surgical Face Masks (Box/50),PPE,boxes,725.0,117.01,468.0,293.0,1287.0,4,562.0,All Departments,2026-12-15 11:25:08.105539+00:00
+INV-004,N95 Particulate Respirators (Box/20),PPE,boxes,174.0,54.49,327.0,136.0,708.0,6,534.0,Emergency,2026-12-15 11:25:08.105539+00:00
+INV-005,Disposable Isolation Gowns,PPE,units,806.0,167.94,840.0,420.0,2015.0,5,1209.0,General Medicine,2026-12-15 11:25:08.105539+00:00
+INV-006,Protective Face Shields,PPE,units,379.0,44.59,223.0,111.0,535.0,5,156.0,Emergency,2026-12-15 11:25:08.105539+00:00
+INV-007,5mL Sterile Luer-Lock Syringes,Consumables,units,2224.0,300.56,902.0,751.0,3006.0,3,782.0,All Departments,2026-12-15 11:25:08.105539+00:00
+INV-008,10mL Sterile Syringes,Consumables,units,1671.0,203.84,612.0,510.0,2038.0,3,367.0,General Medicine,2026-12-15 11:25:08.105539+00:00
+INV-009,20G IV Cannula Catheters,IV & Fluids,units,568.0,138.65,555.0,347.0,1525.0,4,957.0,Emergency,2026-12-15 11:25:08.105539+00:00
+INV-010,0.9% Sodium Chloride IV Bag 1000mL,IV & Fluids,bags,452.0,129.07,516.0,323.0,1420.0,4,968.0,General Medicine,2026-12-15 11:25:08.105539+00:00
+INV-011,Lactated Ringer's IV Bag 1000mL,IV & Fluids,bags,612.0,89.96,360.0,225.0,990.0,4,378.0,Surgery,2026-12-15 11:25:08.105539+00:00
+INV-012,5% Dextrose IV Solution 500mL,IV & Fluids,bags,527.0,66.75,334.0,167.0,801.0,5,274.0,Pediatrics,2026-12-15 11:25:08.105539+00:00
+INV-013,IV Infusion Tubing Sets,IV & Fluids,sets,866.0,146.81,587.0,367.0,1615.0,4,749.0,All Departments,2026-12-15 11:25:08.105539+00:00
+INV-014,Sterile Gauze Swabs 4x4 (Pack/50),Wound Care,packs,865.0,133.11,399.0,333.0,1331.0,3,466.0,Surgery,2026-12-15 11:25:08.105539+00:00
+INV-015,Elastic Compression Bandages 10cm,Wound Care,rolls,409.0,92.89,372.0,232.0,1022.0,4,613.0,Orthopedics,2026-12-15 11:25:08.105539+00:00
+INV-016,Transparent Film Dressings,Wound Care,units,1359.0,167.76,671.0,419.0,1845.0,4,486.0,General Medicine,2026-12-15 11:25:08.105539+00:00
+INV-017,Adhesive Surgical Tape Rolls,Wound Care,rolls,723.0,80.28,241.0,201.0,803.0,3,80.0,Surgery,2026-12-15 11:25:08.105539+00:00
+INV-018,Orthopedic Casting Plaster Rolls,Wound Care,rolls,178.0,38.69,232.0,97.0,503.0,6,325.0,Orthopedics,2026-12-15 11:25:08.105539+00:00
+INV-019,Alcohol-Based Hand Sanitizer 500mL,Sanitation,bottles,228.0,76.05,228.0,190.0,760.0,3,532.0,All Departments,2026-12-15 11:25:08.105539+00:00
+INV-020,Hospital Surface Disinfectant Wipes (Canister),Sanitation,canisters,433.0,83.31,333.0,208.0,916.0,4,483.0,All Departments,2026-12-15 11:25:08.105539+00:00
+INV-021,Chlorhexidine Skin Prep Applicators,Sanitation,units,743.0,101.84,509.0,255.0,1222.0,5,479.0,Surgery,2026-12-15 11:25:08.105539+00:00
+INV-022,Sterile Surgical Sutures Pack,Surgical Supplies,packs,280.0,57.06,342.0,143.0,742.0,6,462.0,Surgery,2026-12-15 11:25:08.105539+00:00
+INV-023,Disposable Surgical Drape Kits,Surgical Supplies,kits,280.0,36.87,184.0,92.0,442.0,5,162.0,Surgery,2026-12-15 11:25:08.105539+00:00
+INV-024,Pulse Oximeter Disposable Sensors,Consumables,units,286.0,73.24,366.0,183.0,879.0,5,593.0,Emergency,2026-12-15 11:25:08.105539+00:00
+INV-025,Oxygen Nasal Cannula Tubing,Consumables,units,705.0,110.21,441.0,276.0,1212.0,4,507.0,General Medicine,2026-12-15 11:25:08.105539+00:00
+INV-026,Blood Collection Vacuum Tubes (Box/100),Consumables,boxes,380.0,48.67,146.0,122.0,487.0,3,107.0,All Departments,2026-12-15 11:25:08.105539+00:00
+INV-027,Pediatric Nebulizer Mask Kits,Consumables,kits,143.0,34.02,170.0,85.0,408.0,5,265.0,Pediatrics,2026-12-15 11:25:08.105539+00:00
+INV-028,Sterile Bedside Dressing Packs,Wound Care,packs,1034.0,123.13,493.0,308.0,1354.0,4,320.0,General Medicine,2026-12-15 11:25:08.105539+00:00

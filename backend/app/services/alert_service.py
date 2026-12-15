@@ -36,7 +36,7 @@ def list_alerts(
     for al, d_code, d_name in rows:
         try:
             evidence = json.loads(al.evidence_json)
-        except Exception:
+        except json.JSONDecodeError:
             evidence = {}
         alerts.append(
             {

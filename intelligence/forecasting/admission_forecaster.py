@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional
 
 import joblib
 import numpy as np
@@ -104,9 +104,8 @@ def train_and_evaluate_forecaster(
     dept_residual_q: Dict[str, Dict[str, float]] = {}
     for dept_code, grp in test_df.groupby("department_code"):
         res = grp["residual"].to_numpy(dtype=float)
-        # Ensure sensible symmetric/empirical spread
-        q10 = float(np.quantile(res, 0.10))
-        q90 = float(np.quantile(res, 0.90))
+        q10 = min(0.0, float(np.quantile(res, 0.10)))
+        q90 = max(0.0, float(np.quantile(res, 0.90)))
         dept_residual_q[str(dept_code)] = {
             "q10": round(q10, 3),
             "q90": round(q90, 3),
@@ -161,9 +160,9 @@ def train_and_evaluate_forecaster(
         "model_version": MODEL_VERSION,
         "trained_at": datetime.now(timezone.utc).isoformat(),
         "split_strategy": "Chronological time-ordered holdout (no shuffling)",
-        "train_rows": int(len(train_df)),
-        "test_rows": int(len(test_df)),
-        "holdout_days": int(holdout_days),
+        "train_rows": (len(train_df)),
+        "test_rows": (len(test_df)),
+        "holdout_days": (holdout_days),
         "split_date": pd.Timestamp(split_date).strftime("%Y-%m-%d"),
         "baseline_name": "Seasonal Naive (Same Weekday Prior Week)",
         "baseline_metrics": baseline_metrics,
@@ -240,6 +239,8 @@ class AdmissionForecasterService:
         residual_quantiles = self._bundle.get("residual_quantiles", {})
 
         df = history_df.copy()
+        if df.empty:
+            return []
         df["admission_date"] = pd.to_datetime(df["admission_date"])
         last_date = df["admission_date"].max().date()
         departments = sorted(df["department_code"].unique())

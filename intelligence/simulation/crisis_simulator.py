@@ -85,9 +85,10 @@ def run_crisis_simulation(
             mult += em_surge
         if target_dept == d_code:
             mult += dept_boost
+        mult = max(0.0, mult)
 
         sim_adm = round(max(0.0, expected_adm * mult), 1)
-        sim_cap = max(1, int(round(op_cap * (1.0 - bed_red))))
+        sim_cap = max(1, (round(op_cap * (1.0 - bed_red))))
         sim_proj = max(0.0, occupied + sim_adm - expected_discharges)
         sim_occ_pct = round((sim_proj / max(1, sim_cap)) * 100.0, 1)
         sim_gap = max(0.0, round(sim_proj - sim_cap, 1))
@@ -141,6 +142,7 @@ def run_crisis_simulation(
             )
 
     # 2. Inventory Recalculation tied to simulated demand multiplier + supplier delay
+    base_demand_mult = float(state.get("baseline_demand_multiplier", 1.0))
     demand_ratio = crisis_total_adm / max(1.0, normal_total_adm)
     normal_inv_risks = 0
     crisis_inv_risks = 0
@@ -150,7 +152,7 @@ def run_crisis_simulation(
         norm_fc = forecast_inventory_item(
             item,
             item.get("usage_history", []),
-            demand_multiplier=1.0,
+            demand_multiplier=base_demand_mult,
             supplier_delay_days=0,
         )
         if norm_fc["stock_status"] in ("Low", "Critical"):
@@ -159,7 +161,7 @@ def run_crisis_simulation(
         sim_fc = forecast_inventory_item(
             item,
             item.get("usage_history", []),
-            demand_multiplier=demand_ratio,
+            demand_multiplier=base_demand_mult * demand_ratio,
             supplier_delay_days=supplier_delay,
         )
         if sim_fc["stock_status"] in ("Low", "Critical"):
@@ -201,18 +203,29 @@ def run_crisis_simulation(
     # 3. Staffing & OR-Tools Optimization on simulated staff availability & surge requirements
     staff_copy = state["staff"]
     avail_staff = [s for s in staff_copy if s.get("is_available", False)]
-    num_to_disable = int(round(len(avail_staff) * staff_red))
-    # Deterministically mark a fraction unavailable in simulation copy only
+    clamped_staff_red = min(1.0, max(0.0, staff_red))
+    num_to_disable = min(len(avail_staff), max(0, (round(len(avail_staff) * clamped_staff_red))))
+    # Distribute simulated absences across departments round-robin rather than draining one unit
+    by_dept: Dict[str, List[Dict[str, Any]]] = {}
+    for s in avail_staff:
+        by_dept.setdefault(str(s["department_code"]), []).append(s)
+    ordered_round_robin: List[Dict[str, Any]] = []
+    dept_lists = list(by_dept.values())
+    max_len = max((len(lst) for lst in dept_lists), default=0)
+    for i in range(max_len):
+        for lst in dept_lists:
+            if i < len(lst):
+                ordered_round_robin.append(lst[i])
     for idx in range(num_to_disable):
-        avail_staff[idx]["is_available"] = False
-        avail_staff[idx]["leave_status"] = "Simulated Absence"
+        ordered_round_robin[idx]["is_available"] = False
+        ordered_round_robin[idx]["leave_status"] = "Simulated Absence"
 
     shifts_copy = state["shifts"]
-    if adm_inc > 0.15 or em_surge > 0.20:
+    if adm_inc >= 0.20 or em_surge >= 0.20:
         for sh in shifts_copy:
             if sh["department_code"] == "EMERG" and em_surge >= 0.20:
                 sh["required_staff"] += 1
-            elif adm_inc >= 0.20 and sh["shift_type"] != "Night":
+            if adm_inc >= 0.20 and sh["shift_type"] != "Night":
                 sh["required_staff"] += 1
 
     baseline_opt = state["baseline_optimization"]

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from collections import defaultdict
 from datetime import date, datetime, timedelta, timezone
 from typing import Any, Dict, List, Optional
 
@@ -17,7 +18,7 @@ def _load_optimization_inputs(db: Session, horizon_days: int = 3) -> Dict[str, A
     """Extract staff, upcoming shift slots, and existing assignments from DB."""
     dept_by_id = {d.id: d for d in db.scalars(select(Department)).all()}
     staff_rows = db.scalars(select(Staff).order_by(Staff.id.asc())).all()
-    staff_records = [
+    staff_records: List[Dict[str, Any]] = [
         {
             "id": s.id,
             "staff_code": s.staff_code,
@@ -43,16 +44,16 @@ def _load_optimization_inputs(db: Session, horizon_days: int = 3) -> Dict[str, A
         .where(Shift.shift_date >= today, Shift.shift_date <= window_end)
         .order_by(Shift.shift_date.asc(), Shift.department_id.asc(), Shift.shift_type.asc())
     ).all()
-    if not shift_rows:
+    if len(shift_rows) < horizon_days * 15:
         max_sd = db.scalar(select(func.max(Shift.shift_date)))
         if max_sd:
             shift_rows = db.scalars(
                 select(Shift)
                 .where(Shift.shift_date >= max_sd - timedelta(days=horizon_days - 1))
-                .order_by(Shift.shift_date.asc(), Shift.department_id.asc())
+                .order_by(Shift.shift_date.asc(), Shift.department_id.asc(), Shift.shift_type.asc())
             ).all()
 
-    shift_slots = [
+    shift_slots: List[Dict[str, Any]] = [
         {
             "id": sh.id,
             "shift_date": sh.shift_date,
@@ -66,6 +67,7 @@ def _load_optimization_inputs(db: Session, horizon_days: int = 3) -> Dict[str, A
     ]
 
     shift_ids = [sh.id for sh in shift_rows]
+    shift_id_set = set(shift_ids)
     existing_assignments: List[Dict[str, Any]] = []
     if shift_ids:
         assigns = db.scalars(
@@ -77,6 +79,28 @@ def _load_optimization_inputs(db: Session, horizon_days: int = 3) -> Dict[str, A
         existing_assignments = [
             {"staff_id": a.staff_id, "shift_id": a.shift_id} for a in assigns
         ]
+
+    # Compute confirmed hours already worked/scheduled in the same ISO weeks OUTSIDE shift_slots
+    prior_week_hours: Dict[int, Dict[str, int]] = defaultdict(lambda: defaultdict(int))
+    if shift_rows:
+        min_d = min(sh.shift_date for sh in shift_rows) - timedelta(days=6)
+        max_d = max(sh.shift_date for sh in shift_rows) + timedelta(days=6)
+        week_assign_rows = db.execute(
+            select(StaffAssignment.staff_id, Shift.id, Shift.shift_date, Shift.duration_hours)
+            .join(Shift, StaffAssignment.shift_id == Shift.id)
+            .where(
+                StaffAssignment.assignment_status == "Confirmed",
+                Shift.shift_date >= min_d,
+                Shift.shift_date <= max_d,
+            )
+        ).all()
+        for st_id, sh_id, sh_d, dur in week_assign_rows:
+            if sh_id not in shift_id_set:
+                iso = sh_d.isocalendar()
+                prior_week_hours[st_id][f"{iso.year}-W{iso.week:02d}"] += int(dur)
+
+    for rec in staff_records:
+        rec["prior_week_hours"] = dict(prior_week_hours.get(int(rec["id"]), {}))
 
     return {
         "staff_records": staff_records,
@@ -103,6 +127,8 @@ def run_and_save_optimization(
 
     if apply_proposed and result["changed_assignments"]:
         existing_pairs = {(a["staff_id"], a["shift_id"]) for a in inputs["existing_assignments"]}
+        shift_hours_by_id = {sh["id"]: int(sh["duration_hours"]) for sh in inputs["shift_slots"]}
+        added_hours_by_staff: Dict[int, int] = defaultdict(int)
         for ch in result["changed_assignments"]:
             pair = (ch["staff_id"], ch["shift_id"])
             if pair not in existing_pairs:
@@ -115,10 +141,17 @@ def run_and_save_optimization(
                         notes=f"Approved from OR-Tools run ({scenario_label})",
                     )
                 )
+                added_hours_by_staff[ch["staff_id"]] += shift_hours_by_id.get(ch["shift_id"], 8)
+        if added_hours_by_staff:
+            affected_staff = db.scalars(
+                select(Staff).where(Staff.id.in_(list(added_hours_by_staff.keys())))
+            ).all()
+            for st_obj in affected_staff:
+                st_obj.assigned_hours_week += added_hours_by_staff.get(st_obj.id, 0)
         db.flush()
 
-    existing_count = len(db.scalars(select(OptimizationRun.id)).all())
-    run_code = f"OPT-{existing_count + 101}"
+    max_run_id = db.scalar(select(func.max(OptimizationRun.id))) or 0
+    run_code = f"OPT-{max_run_id + 101}"
     input_summary = {
         "horizon_days": horizon_days,
         "allow_slack": allow_slack,

@@ -43,7 +43,7 @@ def forecast_inventory_item(
     target_stock = max(0.0, float(item["target_stock"]))
     min_threshold = max(0.0, float(item["min_stock_threshold"]))
     base_lead = max(0, int(item["supplier_lead_time_days"]))
-    effective_lead = base_lead + max(0, int(supplier_delay_days))
+    effective_lead = base_lead + max(0, (supplier_delay_days))
 
     if usage_history:
         ses_usage = compute_exponential_smoothing_usage(usage_history)
@@ -65,7 +65,7 @@ def forecast_inventory_item(
         predicted_depletion_date: Optional[str] = None
     else:
         days_remaining = round(current_stock / predicted_daily_usage, 1)
-        depletion_dt = ref_date + timedelta(days=int(round(days_remaining)))
+        depletion_dt = ref_date + timedelta(days=(round(days_remaining)))
         predicted_depletion_date = depletion_dt.isoformat()
 
     reorder_point = round((predicted_daily_usage * effective_lead) + safety_stock, 1)

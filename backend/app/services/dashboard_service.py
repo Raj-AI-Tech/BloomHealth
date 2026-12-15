@@ -7,7 +7,7 @@ from typing import Any, Dict, List
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.models import AdministrativeDecision, Alert, OptimizationRun, Recommendation, SimulationRun
+from app.models import AdministrativeDecision, OptimizationRun, Recommendation, SimulationRun, SystemSetting
 from app.services.admission_service import get_admission_forecasts, get_admission_history
 from app.services.alert_service import list_alerts
 from app.services.bed_service import get_bed_forecasts, list_beds
@@ -59,14 +59,20 @@ def get_dashboard_overview(db: Session) -> Dict[str, Any]:
             }
         )
 
-    # Bed Occupancy Trend (Current + 24h / 48h / 72h projected vs threshold)
+    # Bed Occupancy Trend (Current + 24h / 48h / 72h projected vs configured warning threshold)
+    warn_setting = db.scalar(select(SystemSetting.value).where(SystemSetting.key == "bed_warning_threshold"))
+    try:
+        warn_threshold = float(warn_setting) if warn_setting is not None else 85.0
+    except ValueError:
+        warn_threshold = 85.0
+
     bed_trend = [
         {
             "label": "Current",
             "occupancy_pct": bed_summary["occupancy_pct"],
             "occupied_beds": bed_summary["occupied_beds"],
             "capacity": bed_summary["operational_beds"],
-            "threshold_pct": 85.0,
+            "threshold_pct": warn_threshold,
         }
     ]
     for h in bed_fc["hospital_horizons"]:
@@ -76,7 +82,7 @@ def get_dashboard_overview(db: Session) -> Dict[str, Any]:
                 "occupancy_pct": h["projected_occupancy_pct"],
                 "occupied_beds": h["projected_occupancy"],
                 "capacity": h["operational_capacity"],
-                "threshold_pct": 85.0,
+                "threshold_pct": warn_threshold,
             }
         )
 
@@ -133,13 +139,20 @@ def get_dashboard_overview(db: Session) -> Dict[str, Any]:
     recent_decisions = db.scalars(
         select(AdministrativeDecision).order_by(AdministrativeDecision.decided_at.desc()).limit(3)
     ).all()
+    rec_ids = [d.recommendation_id for d in recent_decisions]
+    rec_titles: Dict[int, str] = {}
+    if rec_ids:
+        rec_rows = db.execute(
+            select(Recommendation.id, Recommendation.title).where(Recommendation.id.in_(rec_ids))
+        ).all()
+        rec_titles = {rid: rtitle for rid, rtitle in rec_rows}
     for dec in recent_decisions:
-        rec = db.scalar(select(Recommendation).where(Recommendation.id == dec.recommendation_id))
+        rec_title = rec_titles.get(dec.recommendation_id)
         activity_feed.append(
             {
                 "id": f"dec-{dec.id}",
                 "event_type": f"Recommendation {dec.decision}",
-                "title": rec.title if rec else f"Recommendation #{dec.recommendation_id}",
+                "title": rec_title if rec_title else f"Recommendation #{dec.recommendation_id}",
                 "detail": f"{dec.decision} by {dec.reviewer_name}" + (f" — {dec.explanation}" if dec.explanation else ""),
                 "timestamp": dec.decided_at.isoformat(),
                 "severity": "Positive" if dec.decision == "Approved" else "Informational",

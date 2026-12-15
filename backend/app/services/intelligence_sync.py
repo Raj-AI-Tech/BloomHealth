@@ -6,7 +6,7 @@ import json
 from datetime import datetime, timezone
 from typing import Any, Dict, Set
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.models import Alert, Department, Recommendation
@@ -81,7 +81,7 @@ def _upsert_recommendation(
         existing.expected_effect = expected_effect
         existing.confidence_note = confidence_note
     else:
-        max_id = len(db.scalars(select(Recommendation.id)).all())
+        max_id = db.scalar(select(func.max(Recommendation.id))) or 0
         pending_in_session = sum(1 for obj in db.new if isinstance(obj, Recommendation))
         rec_code = f"{code_prefix}-{max_id + pending_in_session + 101}"
         db.add(

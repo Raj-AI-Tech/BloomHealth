@@ -558,3 +558,27 @@ export interface SimulationResult {
     suggested_action: string;
   }>;
 }
+
+export interface DepartmentThresholdPayload {
+  warning_occupancy_pct: number;
+  critical_occupancy_pct: number;
+  min_staff_morning: number;
+  min_staff_evening: number;
+  min_staff_night: number;
+}
+
+export interface ReportsSummaryResponse {
+  is_synthetic: boolean;
+  report_window_days: number;
+  admissions: AdmissionHistoryResponse['daily_totals'];
+  forecasts: AdmissionForecastResponse['horizon_summary'];
+  model_evaluation: AdmissionForecastResponse['evaluation'];
+  bed_utilization: BedForecastResponse['departments'];
+  staffing: StaffAvailabilityResponse;
+  inventory: InventoryItemForecast[];
+  inventory_summary: InventoryResponse['summary'];
+  optimization_runs: OptimizationRun[];
+  alerts_summary: Record<string, number>;
+  alerts: AlertItem[];
+  recommendations: RecommendationItem[];
+}

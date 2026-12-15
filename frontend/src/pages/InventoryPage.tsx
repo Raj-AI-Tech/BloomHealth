@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { AlertTriangle, PackageCheck, Search } from 'lucide-react';
 import { fetchInventory } from '../services/apiClient';

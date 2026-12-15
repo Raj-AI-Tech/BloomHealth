@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Download, FileSpreadsheet } from 'lucide-react';
 import { API_BASE_URL, fetchReportsSummary } from '../services/apiClient';
@@ -129,7 +129,7 @@ export default function ReportsPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-canvas-soft tabular-nums">
-                {data.bed_utilization.map((d: any) => (
+                {data.bed_utilization.map((d) => (
                   <tr key={d.department_code}>
                     <th scope="row" className="py-2.5 px-3 font-semibold text-ink">{d.department_name}</th>
                     <td className="py-2.5 px-3">{d.current_occupancy_pct}%</td>
@@ -146,7 +146,7 @@ export default function ReportsPage() {
 
         <SectionCard title="Recent Optimization Audits" subtitle="Persisted OR-Tools execution log">
           <div className="space-y-3">
-            {data.optimization_runs.map((run: any) => (
+            {data.optimization_runs.map((run) => (
               <div key={run.id} className="p-3.5 rounded-2xl bg-canvas-soft border border-[#d5dad2]">
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-xs font-bold text-ink">{run.run_code} · {run.scenario_label}</span>

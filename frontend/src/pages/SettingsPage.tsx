@@ -1,12 +1,14 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Save, Shield } from 'lucide-react';
 import {
   fetchDepartments,
   fetchSettings,
+  getApiErrorMessage,
   updateDepartmentThresholds,
   updateSettings,
 } from '../services/apiClient';
+import type { DepartmentThresholdPayload } from '../types/api';
 import {
   ErrorState,
   LoadingState,
@@ -29,16 +31,10 @@ export default function SettingsPage() {
     queryFn: fetchSettings,
   });
 
-  const [deptEdits, setDeptEdits] = useState<Record<number, {
-    warning_occupancy_pct: number;
-    critical_occupancy_pct: number;
-    min_staff_morning: number;
-    min_staff_evening: number;
-    min_staff_night: number;
-  }>>({});
+  const [deptEdits, setDeptEdits] = useState<Record<number, DepartmentThresholdPayload>>({});
 
   const deptMutation = useMutation({
-    mutationFn: ({ id, payload }: { id: number; payload: any }) =>
+    mutationFn: ({ id, payload }: { id: number; payload: DepartmentThresholdPayload }) =>
       updateDepartmentThresholds(id, payload),
     onSuccess: () => {
       setErrorMessage('');
@@ -46,10 +42,12 @@ export default function SettingsPage() {
       queryClient.invalidateQueries({ queryKey: ['departments'] });
       queryClient.invalidateQueries({ queryKey: ['alerts'] });
       queryClient.invalidateQueries({ queryKey: ['bed-forecast'] });
+      queryClient.invalidateQueries({ queryKey: ['staff-availability'] });
+      queryClient.invalidateQueries({ queryKey: ['staff-shifts'] });
     },
-    onError: (err: any) => {
+    onError: (err: unknown) => {
       setSavedMessage('');
-      setErrorMessage(err?.response?.data?.detail || 'Failed to update department thresholds.');
+      setErrorMessage(getApiErrorMessage(err, 'Failed to update department thresholds.'));
     },
   });
 
@@ -59,10 +57,11 @@ export default function SettingsPage() {
       setErrorMessage('');
       setSavedMessage('Global system settings updated.');
       queryClient.invalidateQueries({ queryKey: ['system-settings'] });
+      queryClient.invalidateQueries({ queryKey: ['dashboard-overview'] });
     },
-    onError: (err: any) => {
+    onError: (err: unknown) => {
       setSavedMessage('');
-      setErrorMessage(err?.response?.data?.detail || 'Failed to update system settings.');
+      setErrorMessage(getApiErrorMessage(err, 'Failed to update system settings.'));
     },
   });
 
