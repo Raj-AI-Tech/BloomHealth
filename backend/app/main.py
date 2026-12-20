@@ -77,6 +77,18 @@ async def global_exception_handler(_request: Request, exc: Exception):
     )
 
 
+@app.get("/", tags=["System"])
+def read_root():
+    """Root status endpoint for service discovery and quick health inspection."""
+    return {
+        "service": "BloomHealth API",
+        "status": "ok",
+        "health": "/api/health",
+        "docs": "/docs",
+        "notice": "Operational decision-support API using synthetic demonstration data.",
+    }
+
+
 app.include_router(health.router, prefix="/api")
 app.include_router(dashboard.router, prefix="/api")
 app.include_router(admissions.router, prefix="/api")
