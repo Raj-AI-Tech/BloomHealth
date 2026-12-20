@@ -24,6 +24,7 @@ class Settings(BaseSettings):
     access_token_expire_minutes: int = 720
     database_url: str = f"sqlite:///{(BACKEND_DIR / 'bloomhealth.db').as_posix()}"
     cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
+    cors_origin_regex: str = ""
     demo_admin_email: str = "admin@bloomhealth.demo"
     demo_admin_password: str = "bloomhealth-demo"
     random_seed: int = 42

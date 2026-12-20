@@ -31,12 +31,19 @@ export function getApiErrorMessage(err: unknown, fallback: string): string {
 const TOKEN_KEY = 'bloomhealth_demo_token';
 const USER_KEY = 'bloomhealth_demo_user';
 
-export const API_BASE_URL =
-  (import.meta.env.VITE_API_URL as string | undefined)?.replace(/\/+$/, '') || '/api';
+export function resolveApiBaseUrl(rawUrl?: string): string {
+  const cleaned = rawUrl?.trim().replace(/\/+$/, '');
+  if (!cleaned) return '/api';
+  return cleaned.endsWith('/api') ? cleaned : `${cleaned}/api`;
+}
+
+export const API_BASE_URL = resolveApiBaseUrl(
+  import.meta.env.VITE_API_URL as string | undefined
+);
 
 export const api = axios.create({
   baseURL: API_BASE_URL,
-  timeout: 30000,
+  timeout: 60000,
 });
 
 api.interceptors.request.use((config) => {
