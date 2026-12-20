@@ -59,7 +59,7 @@ def require_demo_admin(
         return user
 
     settings = get_settings()
-    if settings.app_env == "development":
+    if settings.app_env == "development" or settings.allow_public_demo_mutations:
         if x_demo_role and x_demo_role not in allowed_roles:
             raise HTTPException(
                 status_code=status.HTTP_403_FORBIDDEN,

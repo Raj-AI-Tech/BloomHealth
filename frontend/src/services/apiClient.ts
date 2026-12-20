@@ -54,6 +54,17 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
+api.interceptors.response.use(
+  (response) => response,
+  (error: AxiosError) => {
+    const reqUrl = error.config?.url ?? '';
+    if (error.response?.status === 401 && !reqUrl.includes('/auth/login') && localStorage.getItem(TOKEN_KEY)) {
+      clearDemoAuth();
+    }
+    return Promise.reject(error);
+  }
+);
+
 export function getStoredUser(): { email: string; full_name: string; role: string } | null {
   const raw = localStorage.getItem(USER_KEY);
   if (!raw) return null;

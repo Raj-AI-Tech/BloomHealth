@@ -4,6 +4,7 @@ import { Check, CheckCheck, Eye, X } from 'lucide-react';
 import {
   fetchAlerts,
   fetchRecommendations,
+  getApiErrorMessage,
   submitRecommendationDecision,
   updateAlertStatus,
 } from '../services/apiClient';
@@ -86,6 +87,15 @@ export default function AlertsPage() {
         </h1>
         <p className="text-sm text-ink-body mt-1">{recsQuery.data.human_review_notice}</p>
       </div>
+
+      {(alertMutation.isError || decisionMutation.isError) && (
+        <div role="alert" className="rounded-2xl border border-status-critical/40 bg-red-50 px-4 py-3 text-sm text-red-800 font-medium">
+          {getApiErrorMessage(
+            alertMutation.error || decisionMutation.error,
+            'Action failed. Please verify connection or administrator permissions.'
+          )}
+        </div>
+      )}
 
       {/* Two-Column Insights + Recommendations Split (inspired by image copy 5) */}
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-5">

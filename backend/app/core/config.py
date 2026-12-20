@@ -27,6 +27,7 @@ class Settings(BaseSettings):
     cors_origin_regex: str = ""
     demo_admin_email: str = "admin@bloomhealth.demo"
     demo_admin_password: str = "bloomhealth-demo"
+    allow_public_demo_mutations: bool = True
     random_seed: int = 42
 
     model_config = SettingsConfigDict(

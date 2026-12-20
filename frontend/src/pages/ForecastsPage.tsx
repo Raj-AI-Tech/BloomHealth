@@ -14,6 +14,7 @@ import {
 import {
   fetchAdmissionForecast,
   fetchAdmissionHistory,
+  getApiErrorMessage,
   refreshAdmissionForecast,
 } from '../services/apiClient';
 import {
@@ -118,6 +119,17 @@ export default function ForecastsPage() {
           {refreshMutation.isPending ? 'Running Inference...' : 'Refresh ML Forecast'}
         </button>
       </div>
+
+      {refreshMutation.isError && (
+        <div role="alert" className="rounded-2xl border border-status-critical/40 bg-red-50 px-4 py-3 text-sm text-red-800 font-medium">
+          {getApiErrorMessage(refreshMutation.error, 'Failed to refresh ML forecast.')}
+        </div>
+      )}
+      {refreshMutation.isSuccess && (
+        <div role="status" className="rounded-2xl border border-brand-neutral bg-brand-pale px-4 py-2.5 text-xs text-ink-deep font-semibold">
+          ML admission forecast refreshed with latest operational context.
+        </div>
+      )}
 
       {/* Filters */}
       <div className="bg-canvas rounded-3xl p-4 border border-[#d7dcd4] flex flex-wrap items-center justify-between gap-4">
