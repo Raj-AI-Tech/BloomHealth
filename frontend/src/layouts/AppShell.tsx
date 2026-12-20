@@ -86,31 +86,31 @@ export default function AppShell() {
   const activeAlerts = dash?.kpis.active_alerts_count ?? 0;
 
   return (
-    <div className="min-h-screen flex flex-col bg-canvas-soft text-ink">
+    <div className="min-h-screen flex flex-col bg-canvas-soft text-ink overflow-x-clip">
       <a href="#main-content" className="skip-link">
         Skip to main content
       </a>
 
       {/* Top Header Bar */}
-      <header className="sticky top-0 z-30 bg-canvas border-b border-[#d5dad2] px-4 lg:px-6 py-3">
-        <div className="max-w-[1600px] mx-auto flex items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
+      <header className="sticky top-0 z-30 bg-canvas border-b border-[#d5dad2] px-3 sm:px-4 lg:px-6 py-2.5 sm:py-3">
+        <div className="max-w-[1600px] mx-auto flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
             <button
               type="button"
               onClick={() => setMobileMenuOpen((v) => !v)}
               aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={mobileMenuOpen}
-              className="lg:hidden p-2 rounded-full bg-canvas-soft text-ink hover:bg-[#dce1d9]"
+              className="lg:hidden p-2 rounded-full bg-canvas-soft text-ink hover:bg-[#dce1d9] shrink-0"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
 
-            <Link to="/" className="flex items-center gap-2.5">
-              <span className="w-9 h-9 rounded-2xl bg-brand-primary flex items-center justify-center text-ink font-black text-lg">
-                <Activity className="w-5 h-5 stroke-[2.5]" aria-hidden="true" />
+            <Link to="/" className="flex items-center gap-2 min-w-0">
+              <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl sm:rounded-2xl bg-brand-primary flex items-center justify-center text-ink font-black text-lg shrink-0">
+                <Activity className="w-4 h-4 sm:w-5 sm:h-5 stroke-[2.5]" aria-hidden="true" />
               </span>
-              <div>
-                <span className="text-lg font-black tracking-tight text-ink block leading-none">
+              <div className="min-w-0">
+                <span className="text-base sm:text-lg font-black tracking-tight text-ink block leading-none truncate">
                   BloomHealth
                 </span>
                 <span className="text-[11px] font-medium text-ink-mute hidden sm:block">
@@ -120,7 +120,7 @@ export default function AppShell() {
             </Link>
           </div>
 
-          <div className="flex items-center gap-2.5 sm:gap-3">
+          <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
             <Link
               to="/simulator"
               className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-3xl bg-brand-primary text-ink text-xs font-bold hover:bg-brand-active transition-colors"
@@ -131,18 +131,19 @@ export default function AppShell() {
 
             <Link
               to="/alerts"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-3xl bg-canvas-soft text-ink text-xs font-semibold hover:bg-[#dce1d9]"
+              aria-label={`Alerts (${activeAlerts} active)`}
+              className="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-3xl bg-canvas-soft text-ink text-xs font-semibold hover:bg-[#dce1d9]"
             >
-              <BellRing className="w-4 h-4" aria-hidden="true" />
+              <BellRing className="w-4 h-4 shrink-0" aria-hidden="true" />
               <span className="hidden md:inline">Alerts</span>
-              <span className="px-2 py-0.5 rounded-full bg-ink text-brand-primary text-[11px] font-bold tabular-nums">
+              <span className="px-1.5 sm:px-2 py-0.5 rounded-full bg-ink text-brand-primary text-[11px] font-bold tabular-nums">
                 {activeAlerts}
               </span>
             </Link>
 
             {user ? (
-              <div className="flex items-center gap-2 bg-canvas-soft px-3 py-1.5 rounded-3xl border border-[#d5dad2]">
-                <span className="w-7 h-7 rounded-full bg-ink text-brand-primary text-xs font-bold flex items-center justify-center">
+              <div className="flex items-center gap-1.5 sm:gap-2 bg-canvas-soft px-2 sm:px-3 py-1 sm:py-1.5 rounded-3xl border border-[#d5dad2]">
+                <span className="w-7 h-7 rounded-full bg-ink text-brand-primary text-xs font-bold flex items-center justify-center shrink-0">
                   EV
                 </span>
                 <div className="hidden md:block text-left leading-tight">
@@ -162,10 +163,11 @@ export default function AppShell() {
               <button
                 type="button"
                 onClick={() => setLoginOpen(true)}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-3xl border border-ink bg-canvas text-ink text-xs font-semibold hover:bg-canvas-soft"
+                className="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-3xl border border-ink bg-canvas text-ink text-xs font-semibold hover:bg-canvas-soft whitespace-nowrap"
               >
-                <LogIn className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Admin Sign In</span>
+                <LogIn className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                <span className="sm:hidden">Sign In</span>
+                <span className="hidden sm:inline">Admin Sign In</span>
               </button>
             )}
           </div>
@@ -173,7 +175,7 @@ export default function AppShell() {
       </header>
 
       {/* Main Workspace */}
-      <div className="flex-1 max-w-[1600px] w-full mx-auto flex gap-6 px-4 lg:px-6 py-5">
+      <div className="flex-1 max-w-[1600px] w-full mx-auto flex gap-6 px-3 sm:px-4 lg:px-6 py-4 sm:py-5">
         {/* Desktop Sidebar */}
         <aside className="hidden lg:block w-64 shrink-0">
           <nav
@@ -261,6 +263,16 @@ export default function AppShell() {
                   );
                 })}
               </ul>
+              <div className="mt-4 pt-4 border-t border-canvas-soft">
+                <div className="rounded-2xl bg-ink text-white p-3.5">
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-brand-primary">
+                    Decision Support
+                  </div>
+                  <p className="text-xs text-canvas-soft/90 mt-1 leading-relaxed">
+                    All forecasts & OR-Tools allocations require authorized human approval.
+                  </p>
+                </div>
+              </div>
             </nav>
           </div>
         )}

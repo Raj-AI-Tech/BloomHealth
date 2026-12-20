@@ -75,7 +75,7 @@ export default function OverviewPage() {
           <span className="text-xs font-bold uppercase tracking-wider text-ink-mute">
             Hospital Command Center
           </span>
-          <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-ink mt-1">
+          <h1 className="text-2xl sm:text-4xl font-black tracking-tight text-ink mt-1">
             Operations Overview
           </h1>
           <p className="text-sm text-ink-body mt-1">
@@ -99,7 +99,7 @@ export default function OverviewPage() {
       </div>
 
       {/* Primary KPI Grid (all 10 core metrics clearly surfaced) */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-4">
+      <div className="grid grid-cols-2 sm:grid-cols-2 xl:grid-cols-5 gap-3 sm:gap-4">
         <KpiCard
           label="Operational Beds"
           value={`${kpis.occupied_beds} / ${kpis.operational_beds}`}
@@ -140,6 +140,7 @@ export default function OverviewPage() {
           badge={kpis.critical_alerts_count > 0 ? 'Action Needed' : 'Monitored'}
           badgeTone={kpis.critical_alerts_count > 0 ? 'negative' : 'info'}
           icon={<BellRing className="w-4 h-4" aria-hidden="true" />}
+          className="col-span-2 sm:col-span-1"
         />
       </div>
 

@@ -6,6 +6,12 @@
   color-scheme: light;
 }
 
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
 body {
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
   font-feature-settings: 'calt' 1;
@@ -69,6 +75,7 @@ dialog::backdrop {
 /* Responsive table wrapper */
 .table-scroll-region {
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   max-inline-size: 100%;
   container-type: inline-size;
 }

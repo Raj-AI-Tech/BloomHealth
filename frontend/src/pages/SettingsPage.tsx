@@ -199,18 +199,27 @@ export default function SettingsPage() {
         <SectionCard title="System Configuration Registry" subtitle="Persisted key-value configuration">
           <div className="space-y-2.5">
             {settingsQuery.data.settings.map((s) => (
-              <div key={s.key} className="flex items-center justify-between gap-3 p-3 rounded-2xl bg-canvas-soft text-xs">
-                <div>
-                  <div className="font-mono font-bold text-ink">{s.key}</div>
+              <div
+                key={s.key}
+                className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 p-3 rounded-2xl bg-canvas-soft text-xs"
+              >
+                <div className="min-w-0">
+                  <div className="font-mono font-bold text-ink break-all">{s.key}</div>
                   <div className="text-ink-mute">{s.description}</div>
                 </div>
-                <div className="flex items-center gap-2">
-                  <StatusPill label={s.value} tone="neutral" />
+                <div className="flex flex-wrap items-center gap-2 min-w-0">
+                  {s.value.length > 24 ? (
+                    <span className="rounded-2xl bg-canvas border border-[#d5dad2] px-3 py-1.5 text-xs font-medium text-ink-body break-words max-w-full">
+                      {s.value}
+                    </span>
+                  ) : (
+                    <StatusPill label={s.value} tone="neutral" />
+                  )}
                   {s.key === 'bed_warning_threshold' && (
                     <button
                       type="button"
                       onClick={() => settingMutation.mutate({ [s.key]: s.value === '85' ? '82' : '85' })}
-                      className="px-2.5 py-1 rounded-full bg-canvas border border-ink text-[11px] font-semibold"
+                      className="px-2.5 py-1 rounded-full bg-canvas border border-ink text-[11px] font-semibold shrink-0"
                     >
                       Toggle 82/85
                     </button>
